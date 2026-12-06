@@ -1,0 +1,1731 @@
+[
+ {
+  "par": "P1",
+  "caso": "Estável",
+  "anterior": {
+   "cert": "DLT-P-2025/0901",
+   "serie": "X50-7001",
+   "data": "2025-11-06",
+   "ajuste": "nao",
+   "nivel": 95.0,
+   "nivel_txt": "aproximadamente 95 %",
+   "tipo": "ref",
+   "faixa_min": 0,
+   "faixa_max": 10.0,
+   "unidade": "MPa",
+   "res": "0,0001 MPa",
+   "tabelas": {
+    "unico": [
+     {
+      "nominal": 2,
+      "cres": 1.999,
+      "dec": 1.998,
+      "U": 0.0015,
+      "k": 2.0
+     },
+     {
+      "nominal": 4,
+      "cres": 3.999,
+      "dec": 3.998,
+      "U": 0.0015,
+      "k": 2.0
+     },
+     {
+      "nominal": 6,
+      "cres": 5.999,
+      "dec": 5.998,
+      "U": 0.0015,
+      "k": 2.0
+     },
+     {
+      "nominal": 8,
+      "cres": 7.999,
+      "dec": 7.998,
+      "U": 0.0015,
+      "k": 2.0
+     },
+     {
+      "nominal": 10,
+      "cres": 9.999,
+      "dec": 9.998,
+      "U": 0.0015,
+      "k": 2.0
+     }
+    ]
+   }
+  },
+  "atual": {
+   "cert": "DLT-P-2026/0201",
+   "serie": "X50-7001",
+   "data": "2026-11-05",
+   "ajuste": "nao",
+   "nivel": 95.0,
+   "nivel_txt": "aproximadamente 95 %",
+   "tipo": "ref",
+   "faixa_min": 0,
+   "faixa_max": 10.0,
+   "unidade": "MPa",
+   "res": "0,0001 MPa",
+   "tabelas": {
+    "unico": [
+     {
+      "nominal": 2,
+      "cres": 1.9985,
+      "dec": 1.9975,
+      "U": 0.0015,
+      "k": 2.0
+     },
+     {
+      "nominal": 4,
+      "cres": 3.9985,
+      "dec": 3.9975,
+      "U": 0.0015,
+      "k": 2.0
+     },
+     {
+      "nominal": 6,
+      "cres": 5.9985,
+      "dec": 5.9975,
+      "U": 0.0015,
+      "k": 2.0
+     },
+     {
+      "nominal": 8,
+      "cres": 7.9985,
+      "dec": 7.9975,
+      "U": 0.0015,
+      "k": 2.0
+     },
+     {
+      "nominal": 10,
+      "cres": 9.9985,
+      "dec": 9.9975,
+      "U": 0.0015,
+      "k": 2.0
+     }
+    ]
+   }
+  },
+  "arq_anterior": "P1_anterior.pdf",
+  "arq_atual": "P1_atual.pdf",
+  "detalhe": [
+   {
+    "nominal": 2,
+    "calc": true,
+    "Enc": 0.235702,
+    "End": 0.235702,
+    "alerta": false
+   },
+   {
+    "nominal": 4,
+    "calc": true,
+    "Enc": 0.235702,
+    "End": 0.235702,
+    "alerta": false
+   },
+   {
+    "nominal": 6,
+    "calc": true,
+    "Enc": 0.235702,
+    "End": 0.235702,
+    "alerta": false
+   },
+   {
+    "nominal": 8,
+    "calc": true,
+    "Enc": 0.235702,
+    "End": 0.235702,
+    "alerta": false
+   },
+   {
+    "nominal": 10,
+    "calc": true,
+    "Enc": 0.235702,
+    "End": 0.235702,
+    "alerta": false
+   }
+  ]
+ },
+ {
+  "par": "P2",
+  "caso": "Mudança plantada em 6 MPa; certificado atual dentro do critério",
+  "anterior": {
+   "cert": "DLT-P-2025/0902",
+   "serie": "X50-7002",
+   "data": "2025-11-06",
+   "ajuste": "nao",
+   "nivel": 95.0,
+   "nivel_txt": "aproximadamente 95 %",
+   "tipo": "ref",
+   "faixa_min": 0,
+   "faixa_max": 10.0,
+   "unidade": "MPa",
+   "res": "0,0001 MPa",
+   "tabelas": {
+    "unico": [
+     {
+      "nominal": 2,
+      "cres": 2.002,
+      "dec": 2.001,
+      "U": 0.0015,
+      "k": 2.0
+     },
+     {
+      "nominal": 4,
+      "cres": 4.002,
+      "dec": 4.001,
+      "U": 0.0015,
+      "k": 2.0
+     },
+     {
+      "nominal": 6,
+      "cres": 6.002,
+      "dec": 6.001,
+      "U": 0.0015,
+      "k": 2.0
+     },
+     {
+      "nominal": 8,
+      "cres": 8.002,
+      "dec": 8.001,
+      "U": 0.0015,
+      "k": 2.0
+     },
+     {
+      "nominal": 10,
+      "cres": 10.002,
+      "dec": 10.001,
+      "U": 0.0015,
+      "k": 2.0
+     }
+    ]
+   }
+  },
+  "atual": {
+   "cert": "DLT-P-2026/0202",
+   "serie": "X50-7002",
+   "data": "2026-11-05",
+   "ajuste": "nao",
+   "nivel": 95.0,
+   "nivel_txt": "aproximadamente 95 %",
+   "tipo": "ref",
+   "faixa_min": 0,
+   "faixa_max": 10.0,
+   "unidade": "MPa",
+   "res": "0,0001 MPa",
+   "tabelas": {
+    "unico": [
+     {
+      "nominal": 2,
+      "cres": 2.002,
+      "dec": 2.001,
+      "U": 0.0015,
+      "k": 2.0
+     },
+     {
+      "nominal": 4,
+      "cres": 4.002,
+      "dec": 4.001,
+      "U": 0.0015,
+      "k": 2.0
+     },
+     {
+      "nominal": 6,
+      "cres": 5.998,
+      "dec": 5.997,
+      "U": 0.0015,
+      "k": 2.0
+     },
+     {
+      "nominal": 8,
+      "cres": 8.002,
+      "dec": 8.001,
+      "U": 0.0015,
+      "k": 2.0
+     },
+     {
+      "nominal": 10,
+      "cres": 10.002,
+      "dec": 10.001,
+      "U": 0.0015,
+      "k": 2.0
+     }
+    ]
+   }
+  },
+  "arq_anterior": "P2_anterior.pdf",
+  "arq_atual": "P2_atual.pdf",
+  "detalhe": [
+   {
+    "nominal": 2,
+    "calc": true,
+    "Enc": 0.0,
+    "End": 0.0,
+    "alerta": false
+   },
+   {
+    "nominal": 4,
+    "calc": true,
+    "Enc": 0.0,
+    "End": 0.0,
+    "alerta": false
+   },
+   {
+    "nominal": 6,
+    "calc": true,
+    "Enc": 1.885618,
+    "End": 1.885618,
+    "alerta": true
+   },
+   {
+    "nominal": 8,
+    "calc": true,
+    "Enc": 0.0,
+    "End": 0.0,
+    "alerta": false
+   },
+   {
+    "nominal": 10,
+    "calc": true,
+    "Enc": 0.0,
+    "End": 0.0,
+    "alerta": false
+   }
+  ]
+ },
+ {
+  "par": "P3",
+  "caso": "Inversão de sinal em 10 MPa (|E| igual nas duas calibrações)",
+  "anterior": {
+   "cert": "DLT-P-2025/0903",
+   "serie": "X50-7003",
+   "data": "2025-11-06",
+   "ajuste": "nao",
+   "nivel": 95.0,
+   "nivel_txt": "aproximadamente 95 %",
+   "tipo": "ref",
+   "faixa_min": 0,
+   "faixa_max": 10.0,
+   "unidade": "MPa",
+   "res": "0,0001 MPa",
+   "tabelas": {
+    "unico": [
+     {
+      "nominal": 2,
+      "cres": 1.999,
+      "dec": 1.999,
+      "U": 0.0015,
+      "k": 2.0
+     },
+     {
+      "nominal": 4,
+      "cres": 3.999,
+      "dec": 3.999,
+      "U": 0.0015,
+      "k": 2.0
+     },
+     {
+      "nominal": 6,
+      "cres": 5.999,
+      "dec": 5.999,
+      "U": 0.0015,
+      "k": 2.0
+     },
+     {
+      "nominal": 8,
+      "cres": 7.999,
+      "dec": 7.999,
+      "U": 0.0015,
+      "k": 2.0
+     },
+     {
+      "nominal": 10,
+      "cres": 10.004,
+      "dec": 10.004,
+      "U": 0.0015,
+      "k": 2.0
+     }
+    ]
+   }
+  },
+  "atual": {
+   "cert": "DLT-P-2026/0203",
+   "serie": "X50-7003",
+   "data": "2026-11-05",
+   "ajuste": "nao",
+   "nivel": 95.0,
+   "nivel_txt": "aproximadamente 95 %",
+   "tipo": "ref",
+   "faixa_min": 0,
+   "faixa_max": 10.0,
+   "unidade": "MPa",
+   "res": "0,0001 MPa",
+   "tabelas": {
+    "unico": [
+     {
+      "nominal": 2,
+      "cres": 1.999,
+      "dec": 1.999,
+      "U": 0.0015,
+      "k": 2.0
+     },
+     {
+      "nominal": 4,
+      "cres": 3.999,
+      "dec": 3.999,
+      "U": 0.0015,
+      "k": 2.0
+     },
+     {
+      "nominal": 6,
+      "cres": 5.999,
+      "dec": 5.999,
+      "U": 0.0015,
+      "k": 2.0
+     },
+     {
+      "nominal": 8,
+      "cres": 7.999,
+      "dec": 7.999,
+      "U": 0.0015,
+      "k": 2.0
+     },
+     {
+      "nominal": 10,
+      "cres": 9.996,
+      "dec": 9.996,
+      "U": 0.0015,
+      "k": 2.0
+     }
+    ]
+   }
+  },
+  "arq_anterior": "P3_anterior.pdf",
+  "arq_atual": "P3_atual.pdf",
+  "detalhe": [
+   {
+    "nominal": 2,
+    "calc": true,
+    "Enc": 0.0,
+    "End": 0.0,
+    "alerta": false
+   },
+   {
+    "nominal": 4,
+    "calc": true,
+    "Enc": 0.0,
+    "End": 0.0,
+    "alerta": false
+   },
+   {
+    "nominal": 6,
+    "calc": true,
+    "Enc": 0.0,
+    "End": 0.0,
+    "alerta": false
+   },
+   {
+    "nominal": 8,
+    "calc": true,
+    "Enc": 0.0,
+    "End": 0.0,
+    "alerta": false
+   },
+   {
+    "nominal": 10,
+    "calc": true,
+    "Enc": 3.771236,
+    "End": 3.771236,
+    "alerta": true
+   }
+  ]
+ },
+ {
+  "par": "P4",
+  "caso": "Ajuste com como encontrado e como deixado separados; encontrado fora do limite em 8 MPa",
+  "anterior": {
+   "cert": "DLT-P-2025/0904",
+   "serie": "X50-7004",
+   "data": "2025-11-06",
+   "ajuste": "nao",
+   "nivel": 95.0,
+   "nivel_txt": "aproximadamente 95 %",
+   "tipo": "ref",
+   "faixa_min": 0,
+   "faixa_max": 10.0,
+   "unidade": "MPa",
+   "res": "0,0001 MPa",
+   "tabelas": {
+    "unico": [
+     {
+      "nominal": 2,
+      "cres": 1.999,
+      "dec": 1.999,
+      "U": 0.0015,
+      "k": 2.0
+     },
+     {
+      "nominal": 4,
+      "cres": 3.999,
+      "dec": 3.999,
+      "U": 0.0015,
+      "k": 2.0
+     },
+     {
+      "nominal": 6,
+      "cres": 5.999,
+      "dec": 5.999,
+      "U": 0.0015,
+      "k": 2.0
+     },
+     {
+      "nominal": 8,
+      "cres": 7.999,
+      "dec": 7.999,
+      "U": 0.0015,
+      "k": 2.0
+     },
+     {
+      "nominal": 10,
+      "cres": 9.999,
+      "dec": 9.999,
+      "U": 0.0015,
+      "k": 2.0
+     }
+    ]
+   }
+  },
+  "atual": {
+   "cert": "DLT-P-2026/0204",
+   "serie": "X50-7004",
+   "data": "2026-11-05",
+   "ajuste": "sim",
+   "nivel": 95.0,
+   "nivel_txt": "aproximadamente 95 %",
+   "tipo": "ref",
+   "faixa_min": 0,
+   "faixa_max": 10.0,
+   "unidade": "MPa",
+   "res": "0,0001 MPa",
+   "tabelas": {
+    "encontrado": [
+     {
+      "nominal": 2,
+      "cres": 1.9988,
+      "dec": 1.9988,
+      "U": 0.0015,
+      "k": 2.0
+     },
+     {
+      "nominal": 4,
+      "cres": 3.9988,
+      "dec": 3.9988,
+      "U": 0.0015,
+      "k": 2.0
+     },
+     {
+      "nominal": 6,
+      "cres": 5.9988,
+      "dec": 5.9988,
+      "U": 0.0015,
+      "k": 2.0
+     },
+     {
+      "nominal": 8,
+      "cres": 7.993,
+      "dec": 7.9935,
+      "U": 0.0015,
+      "k": 2.0
+     },
+     {
+      "nominal": 10,
+      "cres": 9.9988,
+      "dec": 9.9988,
+      "U": 0.0015,
+      "k": 2.0
+     }
+    ],
+    "deixado": [
+     {
+      "nominal": 2,
+      "cres": 1.9995,
+      "dec": 1.9995,
+      "U": 0.0015,
+      "k": 2.0
+     },
+     {
+      "nominal": 4,
+      "cres": 3.9995,
+      "dec": 3.9995,
+      "U": 0.0015,
+      "k": 2.0
+     },
+     {
+      "nominal": 6,
+      "cres": 5.9995,
+      "dec": 5.9995,
+      "U": 0.0015,
+      "k": 2.0
+     },
+     {
+      "nominal": 8,
+      "cres": 7.9995,
+      "dec": 7.9995,
+      "U": 0.0015,
+      "k": 2.0
+     },
+     {
+      "nominal": 10,
+      "cres": 9.9995,
+      "dec": 9.9995,
+      "U": 0.0015,
+      "k": 2.0
+     }
+    ]
+   }
+  },
+  "arq_anterior": "P4_anterior.pdf",
+  "arq_atual": "P4_atual.pdf",
+  "detalhe": [
+   {
+    "nominal": 2,
+    "calc": true,
+    "Enc": 0.094281,
+    "End": 0.094281,
+    "alerta": false
+   },
+   {
+    "nominal": 4,
+    "calc": true,
+    "Enc": 0.094281,
+    "End": 0.094281,
+    "alerta": false
+   },
+   {
+    "nominal": 6,
+    "calc": true,
+    "Enc": 0.094281,
+    "End": 0.094281,
+    "alerta": false
+   },
+   {
+    "nominal": 8,
+    "calc": true,
+    "Enc": 2.828427,
+    "End": 2.592725,
+    "alerta": true
+   },
+   {
+    "nominal": 10,
+    "calc": true,
+    "Enc": 0.094281,
+    "End": 0.094281,
+    "alerta": false
+   }
+  ]
+ },
+ {
+  "par": "P5",
+  "caso": "Ajuste declarado sem separar como encontrado e como deixado",
+  "anterior": {
+   "cert": "DLT-P-2025/0905",
+   "serie": "X50-7005",
+   "data": "2025-11-06",
+   "ajuste": "nao",
+   "nivel": 95.0,
+   "nivel_txt": "aproximadamente 95 %",
+   "tipo": "ref",
+   "faixa_min": 0,
+   "faixa_max": 10.0,
+   "unidade": "MPa",
+   "res": "0,0001 MPa",
+   "tabelas": {
+    "unico": [
+     {
+      "nominal": 2,
+      "cres": 1.999,
+      "dec": 1.999,
+      "U": 0.0015,
+      "k": 2.0
+     },
+     {
+      "nominal": 4,
+      "cres": 3.999,
+      "dec": 3.999,
+      "U": 0.0015,
+      "k": 2.0
+     },
+     {
+      "nominal": 6,
+      "cres": 5.999,
+      "dec": 5.999,
+      "U": 0.0015,
+      "k": 2.0
+     },
+     {
+      "nominal": 8,
+      "cres": 7.999,
+      "dec": 7.999,
+      "U": 0.0015,
+      "k": 2.0
+     },
+     {
+      "nominal": 10,
+      "cres": 9.999,
+      "dec": 9.999,
+      "U": 0.0015,
+      "k": 2.0
+     }
+    ]
+   }
+  },
+  "atual": {
+   "cert": "DLT-P-2026/0205",
+   "serie": "X50-7005",
+   "data": "2026-11-05",
+   "ajuste": "sim",
+   "nivel": 95.0,
+   "nivel_txt": "aproximadamente 95 %",
+   "tipo": "ref",
+   "faixa_min": 0,
+   "faixa_max": 10.0,
+   "unidade": "MPa",
+   "res": "0,0001 MPa",
+   "tabelas": {
+    "unico": [
+     {
+      "nominal": 2,
+      "cres": 1.999,
+      "dec": 1.999,
+      "U": 0.0015,
+      "k": 2.0
+     },
+     {
+      "nominal": 4,
+      "cres": 3.999,
+      "dec": 3.999,
+      "U": 0.0015,
+      "k": 2.0
+     },
+     {
+      "nominal": 6,
+      "cres": 5.999,
+      "dec": 5.999,
+      "U": 0.0015,
+      "k": 2.0
+     },
+     {
+      "nominal": 8,
+      "cres": 7.999,
+      "dec": 7.999,
+      "U": 0.0015,
+      "k": 2.0
+     },
+     {
+      "nominal": 10,
+      "cres": 9.999,
+      "dec": 9.999,
+      "U": 0.0015,
+      "k": 2.0
+     }
+    ]
+   }
+  },
+  "arq_anterior": "P5_anterior.pdf",
+  "arq_atual": "P5_atual.pdf",
+  "detalhe": []
+ },
+ {
+  "par": "P6a",
+  "caso": "k divergente em 2 MPa (2,10 × 2,00), k ausente no anterior em 4 MPa; 2 = 2,00 nos demais",
+  "anterior": {
+   "cert": "DLT-P-2025/0906",
+   "serie": "X50-7006",
+   "data": "2025-11-06",
+   "ajuste": "nao",
+   "nivel": 95.0,
+   "nivel_txt": "aproximadamente 95 %",
+   "tipo": "ref",
+   "faixa_min": 0,
+   "faixa_max": 10.0,
+   "unidade": "MPa",
+   "res": "0,0001 MPa",
+   "tabelas": {
+    "unico": [
+     {
+      "nominal": 2,
+      "cres": 1.999,
+      "dec": 1.999,
+      "U": 0.0015,
+      "k": 2.0
+     },
+     {
+      "nominal": 4,
+      "cres": 3.999,
+      "dec": 3.999,
+      "U": 0.0015,
+      "k": null
+     },
+     {
+      "nominal": 6,
+      "cres": 5.999,
+      "dec": 5.999,
+      "U": 0.0015,
+      "k": 2.0
+     },
+     {
+      "nominal": 8,
+      "cres": 7.999,
+      "dec": 7.999,
+      "U": 0.0015,
+      "k": 2.0
+     },
+     {
+      "nominal": 10,
+      "cres": 9.999,
+      "dec": 9.999,
+      "U": 0.0015,
+      "k": 2.0
+     }
+    ]
+   }
+  },
+  "atual": {
+   "cert": "DLT-P-2026/0206",
+   "serie": "X50-7006",
+   "data": "2026-11-05",
+   "ajuste": "nao",
+   "nivel": 95.0,
+   "nivel_txt": "aproximadamente 95 %",
+   "tipo": "ref",
+   "faixa_min": 0,
+   "faixa_max": 10.0,
+   "unidade": "MPa",
+   "res": "0,0001 MPa",
+   "tabelas": {
+    "unico": [
+     {
+      "nominal": 2,
+      "cres": 1.9988,
+      "dec": 1.9988,
+      "U": 0.0015,
+      "k": 2.1
+     },
+     {
+      "nominal": 4,
+      "cres": 3.9988,
+      "dec": 3.9988,
+      "U": 0.0015,
+      "k": 2.0
+     },
+     {
+      "nominal": 6,
+      "cres": 5.9988,
+      "dec": 5.9988,
+      "U": 0.0015,
+      "k": 2.0
+     },
+     {
+      "nominal": 8,
+      "cres": 7.9988,
+      "dec": 7.9988,
+      "U": 0.0015,
+      "k": 2.0
+     },
+     {
+      "nominal": 10,
+      "cres": 9.9988,
+      "dec": 9.9988,
+      "U": 0.0015,
+      "k": 2.0
+     }
+    ]
+   }
+  },
+  "arq_anterior": "P6a_anterior.pdf",
+  "arq_atual": "P6a_atual.pdf",
+  "detalhe": [
+   {
+    "nominal": 2,
+    "calc": false,
+    "motivo": "k divergente"
+   },
+   {
+    "nominal": 4,
+    "calc": false,
+    "motivo": "k ausente"
+   },
+   {
+    "nominal": 6,
+    "calc": true,
+    "Enc": 0.094281,
+    "End": 0.094281,
+    "alerta": false
+   },
+   {
+    "nominal": 8,
+    "calc": true,
+    "Enc": 0.094281,
+    "End": 0.094281,
+    "alerta": false
+   },
+   {
+    "nominal": 10,
+    "calc": true,
+    "Enc": 0.094281,
+    "End": 0.094281,
+    "alerta": false
+   }
+  ]
+ },
+ {
+  "par": "P6b",
+  "caso": "Nível de confiança divergente (95 % × 95,45 %)",
+  "anterior": {
+   "cert": "DLT-P-2025/0907",
+   "serie": "X50-7007",
+   "data": "2025-11-06",
+   "ajuste": "nao",
+   "nivel": 95.0,
+   "nivel_txt": "aproximadamente 95 %",
+   "tipo": "ref",
+   "faixa_min": 0,
+   "faixa_max": 10.0,
+   "unidade": "MPa",
+   "res": "0,0001 MPa",
+   "tabelas": {
+    "unico": [
+     {
+      "nominal": 2,
+      "cres": 1.999,
+      "dec": 1.999,
+      "U": 0.0015,
+      "k": 2.0
+     },
+     {
+      "nominal": 4,
+      "cres": 3.999,
+      "dec": 3.999,
+      "U": 0.0015,
+      "k": 2.0
+     },
+     {
+      "nominal": 6,
+      "cres": 5.999,
+      "dec": 5.999,
+      "U": 0.0015,
+      "k": 2.0
+     },
+     {
+      "nominal": 8,
+      "cres": 7.999,
+      "dec": 7.999,
+      "U": 0.0015,
+      "k": 2.0
+     },
+     {
+      "nominal": 10,
+      "cres": 9.999,
+      "dec": 9.999,
+      "U": 0.0015,
+      "k": 2.0
+     }
+    ]
+   }
+  },
+  "atual": {
+   "cert": "DLT-P-2026/0207",
+   "serie": "X50-7007",
+   "data": "2026-11-05",
+   "ajuste": "nao",
+   "nivel": 95.45,
+   "nivel_txt": "95,45 %",
+   "tipo": "ref",
+   "faixa_min": 0,
+   "faixa_max": 10.0,
+   "unidade": "MPa",
+   "res": "0,0001 MPa",
+   "tabelas": {
+    "unico": [
+     {
+      "nominal": 2,
+      "cres": 1.9988,
+      "dec": 1.9988,
+      "U": 0.0015,
+      "k": 2.0
+     },
+     {
+      "nominal": 4,
+      "cres": 3.9988,
+      "dec": 3.9988,
+      "U": 0.0015,
+      "k": 2.0
+     },
+     {
+      "nominal": 6,
+      "cres": 5.9988,
+      "dec": 5.9988,
+      "U": 0.0015,
+      "k": 2.0
+     },
+     {
+      "nominal": 8,
+      "cres": 7.9988,
+      "dec": 7.9988,
+      "U": 0.0015,
+      "k": 2.0
+     },
+     {
+      "nominal": 10,
+      "cres": 9.9988,
+      "dec": 9.9988,
+      "U": 0.0015,
+      "k": 2.0
+     }
+    ]
+   }
+  },
+  "arq_anterior": "P6b_anterior.pdf",
+  "arq_atual": "P6b_atual.pdf",
+  "detalhe": []
+ },
+ {
+  "par": "P7a",
+  "caso": "Pontos parcialmente comuns (só 10 MPa em comum)",
+  "anterior": {
+   "cert": "DLT-P-2025/0908",
+   "serie": "X50-7008",
+   "data": "2025-11-06",
+   "ajuste": "nao",
+   "nivel": 95.0,
+   "nivel_txt": "aproximadamente 95 %",
+   "tipo": "ref",
+   "faixa_min": 0,
+   "faixa_max": 10.0,
+   "unidade": "MPa",
+   "res": "0,0001 MPa",
+   "tabelas": {
+    "unico": [
+     {
+      "nominal": 2,
+      "cres": 1.999,
+      "dec": 1.999,
+      "U": 0.0015,
+      "k": 2.0
+     },
+     {
+      "nominal": 4,
+      "cres": 3.999,
+      "dec": 3.999,
+      "U": 0.0015,
+      "k": 2.0
+     },
+     {
+      "nominal": 6,
+      "cres": 5.999,
+      "dec": 5.999,
+      "U": 0.0015,
+      "k": 2.0
+     },
+     {
+      "nominal": 8,
+      "cres": 7.999,
+      "dec": 7.999,
+      "U": 0.0015,
+      "k": 2.0
+     },
+     {
+      "nominal": 10,
+      "cres": 9.999,
+      "dec": 9.999,
+      "U": 0.0015,
+      "k": 2.0
+     }
+    ]
+   }
+  },
+  "atual": {
+   "cert": "DLT-P-2026/0208",
+   "serie": "X50-7008",
+   "data": "2026-11-05",
+   "ajuste": "nao",
+   "nivel": 95.0,
+   "nivel_txt": "aproximadamente 95 %",
+   "tipo": "ref",
+   "faixa_min": 0,
+   "faixa_max": 10.0,
+   "unidade": "MPa",
+   "res": "0,0001 MPa",
+   "tabelas": {
+    "unico": [
+     {
+      "nominal": 2.5,
+      "cres": 2.4988,
+      "dec": 2.4988,
+      "U": 0.0015,
+      "k": 2.0
+     },
+     {
+      "nominal": 5,
+      "cres": 4.9988,
+      "dec": 4.9988,
+      "U": 0.0015,
+      "k": 2.0
+     },
+     {
+      "nominal": 7.5,
+      "cres": 7.4988,
+      "dec": 7.4988,
+      "U": 0.0015,
+      "k": 2.0
+     },
+     {
+      "nominal": 10,
+      "cres": 9.9988,
+      "dec": 9.9988,
+      "U": 0.0015,
+      "k": 2.0
+     }
+    ]
+   }
+  },
+  "arq_anterior": "P7a_anterior.pdf",
+  "arq_atual": "P7a_atual.pdf",
+  "detalhe": [
+   {
+    "nominal": 10,
+    "calc": true,
+    "Enc": 0.094281,
+    "End": 0.094281,
+    "alerta": false
+   }
+  ]
+ },
+ {
+  "par": "P7b",
+  "caso": "Nenhum ponto comum (anterior em kPa, atual em MPa; sem conversão na v2)",
+  "anterior": {
+   "cert": "DLT-P-2025/0909",
+   "serie": "X50-7009",
+   "data": "2025-11-06",
+   "ajuste": "nao",
+   "nivel": 95.0,
+   "nivel_txt": "aproximadamente 95 %",
+   "tipo": "ref",
+   "faixa_min": 0,
+   "faixa_max": 10000.0,
+   "unidade": "kPa",
+   "res": "0,1 kPa",
+   "tabelas": {
+    "unico": [
+     {
+      "nominal": 2000,
+      "cres": 1999.0,
+      "dec": 1999.0,
+      "U": 1.5,
+      "k": 2.0
+     },
+     {
+      "nominal": 4000,
+      "cres": 3999.0,
+      "dec": 3999.0,
+      "U": 1.5,
+      "k": 2.0
+     },
+     {
+      "nominal": 6000,
+      "cres": 5999.0,
+      "dec": 5999.0,
+      "U": 1.5,
+      "k": 2.0
+     },
+     {
+      "nominal": 8000,
+      "cres": 7999.0,
+      "dec": 7999.0,
+      "U": 1.5,
+      "k": 2.0
+     },
+     {
+      "nominal": 10000,
+      "cres": 9999.0,
+      "dec": 9999.0,
+      "U": 1.5,
+      "k": 2.0
+     }
+    ]
+   }
+  },
+  "atual": {
+   "cert": "DLT-P-2026/0209",
+   "serie": "X50-7009",
+   "data": "2026-11-05",
+   "ajuste": "nao",
+   "nivel": 95.0,
+   "nivel_txt": "aproximadamente 95 %",
+   "tipo": "ref",
+   "faixa_min": 0,
+   "faixa_max": 10.0,
+   "unidade": "MPa",
+   "res": "0,0001 MPa",
+   "tabelas": {
+    "unico": [
+     {
+      "nominal": 2,
+      "cres": 1.9988,
+      "dec": 1.9988,
+      "U": 0.0015,
+      "k": 2.0
+     },
+     {
+      "nominal": 4,
+      "cres": 3.9988,
+      "dec": 3.9988,
+      "U": 0.0015,
+      "k": 2.0
+     },
+     {
+      "nominal": 6,
+      "cres": 5.9988,
+      "dec": 5.9988,
+      "U": 0.0015,
+      "k": 2.0
+     },
+     {
+      "nominal": 8,
+      "cres": 7.9988,
+      "dec": 7.9988,
+      "U": 0.0015,
+      "k": 2.0
+     },
+     {
+      "nominal": 10,
+      "cres": 9.9988,
+      "dec": 9.9988,
+      "U": 0.0015,
+      "k": 2.0
+     }
+    ]
+   }
+  },
+  "arq_anterior": "P7b_anterior.pdf",
+  "arq_atual": "P7b_atual.pdf",
+  "detalhe": []
+ },
+ {
+  "par": "P8a",
+  "caso": "Número de série diferente",
+  "anterior": {
+   "cert": "DLT-P-2025/0910",
+   "serie": "X50-7010",
+   "data": "2025-11-06",
+   "ajuste": "nao",
+   "nivel": 95.0,
+   "nivel_txt": "aproximadamente 95 %",
+   "tipo": "ref",
+   "faixa_min": 0,
+   "faixa_max": 10.0,
+   "unidade": "MPa",
+   "res": "0,0001 MPa",
+   "tabelas": {
+    "unico": [
+     {
+      "nominal": 2,
+      "cres": 1.999,
+      "dec": 1.999,
+      "U": 0.0015,
+      "k": 2.0
+     },
+     {
+      "nominal": 4,
+      "cres": 3.999,
+      "dec": 3.999,
+      "U": 0.0015,
+      "k": 2.0
+     },
+     {
+      "nominal": 6,
+      "cres": 5.999,
+      "dec": 5.999,
+      "U": 0.0015,
+      "k": 2.0
+     },
+     {
+      "nominal": 8,
+      "cres": 7.999,
+      "dec": 7.999,
+      "U": 0.0015,
+      "k": 2.0
+     },
+     {
+      "nominal": 10,
+      "cres": 9.999,
+      "dec": 9.999,
+      "U": 0.0015,
+      "k": 2.0
+     }
+    ]
+   }
+  },
+  "atual": {
+   "cert": "DLT-P-2026/0210",
+   "serie": "X50-7099",
+   "data": "2026-11-05",
+   "ajuste": "nao",
+   "nivel": 95.0,
+   "nivel_txt": "aproximadamente 95 %",
+   "tipo": "ref",
+   "faixa_min": 0,
+   "faixa_max": 10.0,
+   "unidade": "MPa",
+   "res": "0,0001 MPa",
+   "tabelas": {
+    "unico": [
+     {
+      "nominal": 2,
+      "cres": 1.9988,
+      "dec": 1.9988,
+      "U": 0.0015,
+      "k": 2.0
+     },
+     {
+      "nominal": 4,
+      "cres": 3.9988,
+      "dec": 3.9988,
+      "U": 0.0015,
+      "k": 2.0
+     },
+     {
+      "nominal": 6,
+      "cres": 5.9988,
+      "dec": 5.9988,
+      "U": 0.0015,
+      "k": 2.0
+     },
+     {
+      "nominal": 8,
+      "cres": 7.9988,
+      "dec": 7.9988,
+      "U": 0.0015,
+      "k": 2.0
+     },
+     {
+      "nominal": 10,
+      "cres": 9.9988,
+      "dec": 9.9988,
+      "U": 0.0015,
+      "k": 2.0
+     }
+    ]
+   }
+  },
+  "arq_anterior": "P8a_anterior.pdf",
+  "arq_atual": "P8a_atual.pdf",
+  "detalhe": []
+ },
+ {
+  "par": "P8b",
+  "caso": "Data do anterior posterior à do atual (ordem invertida)",
+  "anterior": {
+   "cert": "DLT-P-2026/0911",
+   "serie": "X50-7011",
+   "data": "2026-11-20",
+   "ajuste": "nao",
+   "nivel": 95.0,
+   "nivel_txt": "aproximadamente 95 %",
+   "tipo": "ref",
+   "faixa_min": 0,
+   "faixa_max": 10.0,
+   "unidade": "MPa",
+   "res": "0,0001 MPa",
+   "tabelas": {
+    "unico": [
+     {
+      "nominal": 2,
+      "cres": 1.999,
+      "dec": 1.999,
+      "U": 0.0015,
+      "k": 2.0
+     },
+     {
+      "nominal": 4,
+      "cres": 3.999,
+      "dec": 3.999,
+      "U": 0.0015,
+      "k": 2.0
+     },
+     {
+      "nominal": 6,
+      "cres": 5.999,
+      "dec": 5.999,
+      "U": 0.0015,
+      "k": 2.0
+     },
+     {
+      "nominal": 8,
+      "cres": 7.999,
+      "dec": 7.999,
+      "U": 0.0015,
+      "k": 2.0
+     },
+     {
+      "nominal": 10,
+      "cres": 9.999,
+      "dec": 9.999,
+      "U": 0.0015,
+      "k": 2.0
+     }
+    ]
+   }
+  },
+  "atual": {
+   "cert": "DLT-P-2026/0211",
+   "serie": "X50-7011",
+   "data": "2026-11-05",
+   "ajuste": "nao",
+   "nivel": 95.0,
+   "nivel_txt": "aproximadamente 95 %",
+   "tipo": "ref",
+   "faixa_min": 0,
+   "faixa_max": 10.0,
+   "unidade": "MPa",
+   "res": "0,0001 MPa",
+   "tabelas": {
+    "unico": [
+     {
+      "nominal": 2,
+      "cres": 1.9988,
+      "dec": 1.9988,
+      "U": 0.0015,
+      "k": 2.0
+     },
+     {
+      "nominal": 4,
+      "cres": 3.9988,
+      "dec": 3.9988,
+      "U": 0.0015,
+      "k": 2.0
+     },
+     {
+      "nominal": 6,
+      "cres": 5.9988,
+      "dec": 5.9988,
+      "U": 0.0015,
+      "k": 2.0
+     },
+     {
+      "nominal": 8,
+      "cres": 7.9988,
+      "dec": 7.9988,
+      "U": 0.0015,
+      "k": 2.0
+     },
+     {
+      "nominal": 10,
+      "cres": 9.9988,
+      "dec": 9.9988,
+      "U": 0.0015,
+      "k": 2.0
+     }
+    ]
+   }
+  },
+  "arq_anterior": "P8b_anterior.pdf",
+  "arq_atual": "P8b_atual.pdf",
+  "detalhe": []
+ },
+ {
+  "par": "P9",
+  "caso": "|En| = 1 exato em 2 MPa (sem alerta) e 1,1 em 4 MPa (alerta)",
+  "anterior": {
+   "cert": "DLT-P-2025/0912",
+   "serie": "X50-7012",
+   "data": "2025-11-06",
+   "ajuste": "nao",
+   "nivel": 95.0,
+   "nivel_txt": "aproximadamente 95 %",
+   "tipo": "ref",
+   "faixa_min": 0,
+   "faixa_max": 10.0,
+   "unidade": "MPa",
+   "res": "0,0001 MPa",
+   "tabelas": {
+    "unico": [
+     {
+      "nominal": 2,
+      "cres": 1.999,
+      "dec": 1.999,
+      "U": 0.0006,
+      "k": 2.0
+     },
+     {
+      "nominal": 4,
+      "cres": 3.999,
+      "dec": 3.999,
+      "U": 0.0006,
+      "k": 2.0
+     },
+     {
+      "nominal": 6,
+      "cres": 5.999,
+      "dec": 5.999,
+      "U": 0.0006,
+      "k": 2.0
+     },
+     {
+      "nominal": 8,
+      "cres": 7.999,
+      "dec": 7.999,
+      "U": 0.0006,
+      "k": 2.0
+     },
+     {
+      "nominal": 10,
+      "cres": 9.999,
+      "dec": 9.999,
+      "U": 0.0006,
+      "k": 2.0
+     }
+    ]
+   }
+  },
+  "atual": {
+   "cert": "DLT-P-2026/0212",
+   "serie": "X50-7012",
+   "data": "2026-11-05",
+   "ajuste": "nao",
+   "nivel": 95.0,
+   "nivel_txt": "aproximadamente 95 %",
+   "tipo": "ref",
+   "faixa_min": 0,
+   "faixa_max": 10.0,
+   "unidade": "MPa",
+   "res": "0,0001 MPa",
+   "tabelas": {
+    "unico": [
+     {
+      "nominal": 2,
+      "cres": 1.998,
+      "dec": 1.998,
+      "U": 0.0008,
+      "k": 2.0
+     },
+     {
+      "nominal": 4,
+      "cres": 3.9979,
+      "dec": 3.9979,
+      "U": 0.0008,
+      "k": 2.0
+     },
+     {
+      "nominal": 6,
+      "cres": 5.999,
+      "dec": 5.999,
+      "U": 0.0008,
+      "k": 2.0
+     },
+     {
+      "nominal": 8,
+      "cres": 7.999,
+      "dec": 7.999,
+      "U": 0.0008,
+      "k": 2.0
+     },
+     {
+      "nominal": 10,
+      "cres": 9.999,
+      "dec": 9.999,
+      "U": 0.0008,
+      "k": 2.0
+     }
+    ]
+   }
+  },
+  "arq_anterior": "P9_anterior.pdf",
+  "arq_atual": "P9_atual.pdf",
+  "detalhe": [
+   {
+    "nominal": 2,
+    "calc": true,
+    "Enc": 1.0,
+    "End": 1.0,
+    "alerta": false
+   },
+   {
+    "nominal": 4,
+    "calc": true,
+    "Enc": 1.1,
+    "End": 1.1,
+    "alerta": true
+   },
+   {
+    "nominal": 6,
+    "calc": true,
+    "Enc": 0.0,
+    "End": 0.0,
+    "alerta": false
+   },
+   {
+    "nominal": 8,
+    "calc": true,
+    "Enc": 0.0,
+    "End": 0.0,
+    "alerta": false
+   },
+   {
+    "nominal": 10,
+    "calc": true,
+    "Enc": 0.0,
+    "End": 0.0,
+    "alerta": false
+   }
+  ]
+ },
+ {
+  "par": "P10",
+  "caso": "Ajuste não informado no certificado atual (calcula, com aviso)",
+  "anterior": {
+   "cert": "DLT-P-2025/0913",
+   "serie": "X50-7013",
+   "data": "2025-11-06",
+   "ajuste": "nao",
+   "nivel": 95.0,
+   "nivel_txt": "aproximadamente 95 %",
+   "tipo": "ref",
+   "faixa_min": 0,
+   "faixa_max": 10.0,
+   "unidade": "MPa",
+   "res": "0,0001 MPa",
+   "tabelas": {
+    "unico": [
+     {
+      "nominal": 2,
+      "cres": 1.999,
+      "dec": 1.999,
+      "U": 0.0015,
+      "k": 2.0
+     },
+     {
+      "nominal": 4,
+      "cres": 3.999,
+      "dec": 3.999,
+      "U": 0.0015,
+      "k": 2.0
+     },
+     {
+      "nominal": 6,
+      "cres": 5.999,
+      "dec": 5.999,
+      "U": 0.0015,
+      "k": 2.0
+     },
+     {
+      "nominal": 8,
+      "cres": 7.999,
+      "dec": 7.999,
+      "U": 0.0015,
+      "k": 2.0
+     },
+     {
+      "nominal": 10,
+      "cres": 9.999,
+      "dec": 9.999,
+      "U": 0.0015,
+      "k": 2.0
+     }
+    ]
+   }
+  },
+  "atual": {
+   "cert": "DLT-P-2026/0213",
+   "serie": "X50-7013",
+   "data": "2026-11-05",
+   "ajuste": "nao_informado",
+   "nivel": 95.0,
+   "nivel_txt": "aproximadamente 95 %",
+   "tipo": "ref",
+   "faixa_min": 0,
+   "faixa_max": 10.0,
+   "unidade": "MPa",
+   "res": "0,0001 MPa",
+   "tabelas": {
+    "unico": [
+     {
+      "nominal": 2,
+      "cres": 1.9988,
+      "dec": 1.9988,
+      "U": 0.0015,
+      "k": 2.0
+     },
+     {
+      "nominal": 4,
+      "cres": 3.9988,
+      "dec": 3.9988,
+      "U": 0.0015,
+      "k": 2.0
+     },
+     {
+      "nominal": 6,
+      "cres": 5.9988,
+      "dec": 5.9988,
+      "U": 0.0015,
+      "k": 2.0
+     },
+     {
+      "nominal": 8,
+      "cres": 7.9988,
+      "dec": 7.9988,
+      "U": 0.0015,
+      "k": 2.0
+     },
+     {
+      "nominal": 10,
+      "cres": 9.9988,
+      "dec": 9.9988,
+      "U": 0.0015,
+      "k": 2.0
+     }
+    ]
+   }
+  },
+  "arq_anterior": "P10_anterior.pdf",
+  "arq_atual": "P10_atual.pdf",
+  "detalhe": [
+   {
+    "nominal": 2,
+    "calc": true,
+    "Enc": 0.094281,
+    "End": 0.094281,
+    "alerta": false
+   },
+   {
+    "nominal": 4,
+    "calc": true,
+    "Enc": 0.094281,
+    "End": 0.094281,
+    "alerta": false
+   },
+   {
+    "nominal": 6,
+    "calc": true,
+    "Enc": 0.094281,
+    "End": 0.094281,
+    "alerta": false
+   },
+   {
+    "nominal": 8,
+    "calc": true,
+    "Enc": 0.094281,
+    "End": 0.094281,
+    "alerta": false
+   },
+   {
+    "nominal": 10,
+    "calc": true,
+    "Enc": 0.094281,
+    "End": 0.094281,
+    "alerta": false
+   }
+  ]
+ }
+]

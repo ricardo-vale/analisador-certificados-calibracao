@@ -1,0 +1,14 @@
+﻿par;caso;status_deriva;pontos_alerta;En_max;pontos_calculados;pontos_nao_calculados;pontos_excluidos;motivo;avisos;parecer_atual
+P1;Estável;SEM ALERTA;nenhum;0,236;2 4 6 8 10;nenhum;anterior: nenhum | atual: nenhum;–;nenhum;APROVADO
+P2;"Mudança plantada em 6 MPa; certificado atual dentro do critério";ALERTA DE ESTABILIDADE;6;1,886;2 4 6 8 10;nenhum;anterior: nenhum | atual: nenhum;–;nenhum;APROVADO
+P3;Inversão de sinal em 10 MPa (|E| igual nas duas calibrações);ALERTA DE ESTABILIDADE;10;3,771;2 4 6 8 10;nenhum;anterior: nenhum | atual: nenhum;–;nenhum;APROVADO
+P4;"Ajuste com como encontrado e como deixado separados; encontrado fora do limite em 8 MPa";ALERTA DE ESTABILIDADE;8;2,828;2 4 6 8 10;nenhum;anterior: nenhum | atual: nenhum;–;como encontrado fora do limite de erro em 8 MPa: avaliar impacto nas calibrações feitas com o padrão;APROVADO
+P5;Ajuste declarado sem separar como encontrado e como deixado;NÃO AVALIADO;nenhum;–;nenhum;nenhum;–;ajuste no certificado atual sem separar como encontrado e como deixado;nenhum;APROVADO
+P6a;"k divergente em 2 MPa (2,10 × 2,00), k ausente no anterior em 4 MPa; 2 = 2,00 nos demais";SEM ALERTA;nenhum;0,094;6 8 10;"2 (k divergente); 4 (k ausente)";anterior: nenhum | atual: nenhum;–;nenhum;APROVADO
+P6b;Nível de confiança divergente (95 % × 95,45 %);NÃO AVALIADO;nenhum;–;nenhum;nenhum;–;nível de confiança divergente ou ausente;nenhum;APROVADO
+P7a;Pontos parcialmente comuns (só 10 MPa em comum);SEM ALERTA;nenhum;0,094;10;nenhum;anterior: 2 4 6 8 | atual: 2,5 5 7,5;–;nenhum;APROVADO
+P7b;"Nenhum ponto comum (anterior em kPa, atual em MPa; sem conversão na v2)";NÃO AVALIADO;nenhum;–;nenhum;nenhum;anterior: 2000 4000 6000 8000 10000 | atual: 2 4 6 8 10;"nenhum ponto comum (unidades diferentes; sem conversão nesta versão)";nenhum;APROVADO
+P8a;Número de série diferente;NÃO AVALIADO;nenhum;–;nenhum;nenhum;–;número de série diferente;nenhum;APROVADO
+P8b;Data do anterior posterior à do atual (ordem invertida);NÃO AVALIADO;nenhum;–;nenhum;nenhum;–;data do certificado anterior não é anterior à do atual;nenhum;APROVADO
+P9;|En| = 1 exato em 2 MPa (sem alerta) e 1,1 em 4 MPa (alerta);ALERTA DE ESTABILIDADE;4;1,100;2 4 6 8 10;nenhum;anterior: nenhum | atual: nenhum;–;nenhum;APROVADO
+P10;Ajuste não informado no certificado atual (calcula, com aviso);SEM ALERTA;nenhum;0,094;2 4 6 8 10;nenhum;anterior: nenhum | atual: nenhum;–;ajuste não informado no certificado atual;APROVADO

@@ -99,6 +99,18 @@ footer{max-width:1280px;margin:0 auto;padding:4px 24px 28px;color:var(--muted);f
       </select>
       <p class="note">Critérios (% do fundo de escala; basta um ponto fora para reprovar): referência U ≤ 0,02 % e |E| ≤ 0,05 %; trabalho U ≤ 0,1 % e |E| ≤ 0,25 %; analógico U ≤ ½ divisão e erro fiducial ≤ classe.</p>
     </section>
+    <section class="card" aria-labelledby="h-ant">
+      <h2 id="h-ant">3. Histórico do padrão (opcional)</h2>
+      <p class="note">Envie o certificado da calibração anterior do mesmo padrão. A página calcula o erro normalizado En entre as duas calibrações. O resultado é um alerta de estabilidade separado: não altera o parecer.</p>
+      <label for="pdf-ant">Certificado anterior em PDF</label>
+      <input type="file" id="pdf-ant" accept="application/pdf">
+      <label for="txt-ant">ou cole o texto do certificado anterior</label>
+      <textarea id="txt-ant" placeholder="Texto do certificado anterior..."></textarea>
+      <div class="row"><button id="btn-ia-ant" type="button">Analisar anterior com IA</button><button id="btn-limpa-ant" type="button" class="sec">Remover anterior</button></div>
+      <div id="ia-status-ant" class="note"></div>
+      <p class="note">Pares de teste fictícios (anterior + atual), já extraídos, sem IA:</p>
+      <div class="row" id="pares"></div>
+    </section>
   </div>
 
   <section class="card" aria-labelledby="h-laudo" id="laudo">
@@ -108,8 +120,7 @@ footer{max-width:1280px;margin:0 auto;padding:4px 24px 28px;color:var(--muted);f
 </main>
 <footer>Projeto de portfólio de Ricardo Vale. Todos os certificados de exemplo são fictícios. Regras de aceitação baseadas em prática de laboratório acreditado; conferir com o procedimento do seu laboratório antes de uso real.</footer>
 
-<script>
-if(window.pdfjsLib){ pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"; }
+<script id="calc">
 const ITENS = {
  a:"Título", b:"Nome e endereço do laboratório; local da calibração", c:"Nº do certificado, identificação em cada página e indicação de fim",
  d:"Nome e endereço do cliente", e:"Procedimento/norma, com revisão", f:"Identificação dos padrões utilizados",
@@ -129,14 +140,19 @@ const EX = [
  {nome:"CERT-004 · referência 0–2000 kPa", cert:"DLT-P-2026/0104", tipo:"ref", faixa_min:0, faixa_max:2000, unidade:"kPa",
   pontos:[[500,500.3,500.5,0.3,2],[1000,1000.4,1000.6,0.3,2],[1500,1500.6,1501.1,0.3,2],[2000,2000.5,2000.8,0.3,2]],
   checklist:(()=>{const c=full(["f","o"],{}); c.m={presente:false,evidencia:"apenas \"Padrões rastreáveis.\", sem identificação nem certificado"}; return c;})()}
-].map(e=>({...e, pontos:e.pontos.map(p=>({nominal:p[0],cres:p[1],dec:p[2],U:p[3],k:p[4]}))}));
+].map(e=>({...e, pontos:mapPts(e.pontos)}));
+function mapPts(t){ return t ? t.map(p=>({nominal:p[0],cres:p[1],dec:p[2],U:p[3],k:p[4]})) : undefined; }
+// Dados de identificação usados só pela comparação entre calibrações (v2)
+[["X50-1234",95],["Y20-5678",95],["Z16-9012",null],["X20-3456",95]].forEach(([serie,nivel],i)=>Object.assign(EX[i],{serie, data_calibracao:"2026-11-05", ajuste:"nao_informado", nivel_confianca:nivel}));
 
-let atual = null, tempoMs = null, origem = "";
-const $ = id => document.getElementById(id);
+const PARES_RAW = [{"nome":"P1","caso":"Estável","ant":{"cert":"DLT-P-2025/0901","serie":"X50-7001","data_calibracao":"2025-11-06","ajuste":"nao","nivel_confianca":95.0,"tipo":"ref","faixa_min":0,"faixa_max":10.0,"unidade":"MPa","pontos":[[2,1.999,1.998,0.0015,2.0],[4,3.999,3.998,0.0015,2.0],[6,5.999,5.998,0.0015,2.0],[8,7.999,7.998,0.0015,2.0],[10,9.999,9.998,0.0015,2.0]]},"atu":{"cert":"DLT-P-2026/0201","serie":"X50-7001","data_calibracao":"2026-11-05","ajuste":"nao","nivel_confianca":95.0,"tipo":"ref","faixa_min":0,"faixa_max":10.0,"unidade":"MPa","pontos":[[2,1.9985,1.9975,0.0015,2.0],[4,3.9985,3.9975,0.0015,2.0],[6,5.9985,5.9975,0.0015,2.0],[8,7.9985,7.9975,0.0015,2.0],[10,9.9985,9.9975,0.0015,2.0]]}},{"nome":"P2","caso":"Mudança plantada em 6 MPa; certificado atual dentro do critério","ant":{"cert":"DLT-P-2025/0902","serie":"X50-7002","data_calibracao":"2025-11-06","ajuste":"nao","nivel_confianca":95.0,"tipo":"ref","faixa_min":0,"faixa_max":10.0,"unidade":"MPa","pontos":[[2,2.002,2.001,0.0015,2.0],[4,4.002,4.001,0.0015,2.0],[6,6.002,6.001,0.0015,2.0],[8,8.002,8.001,0.0015,2.0],[10,10.002,10.001,0.0015,2.0]]},"atu":{"cert":"DLT-P-2026/0202","serie":"X50-7002","data_calibracao":"2026-11-05","ajuste":"nao","nivel_confianca":95.0,"tipo":"ref","faixa_min":0,"faixa_max":10.0,"unidade":"MPa","pontos":[[2,2.002,2.001,0.0015,2.0],[4,4.002,4.001,0.0015,2.0],[6,5.998,5.997,0.0015,2.0],[8,8.002,8.001,0.0015,2.0],[10,10.002,10.001,0.0015,2.0]]}},{"nome":"P3","caso":"Inversão de sinal em 10 MPa (|E| igual nas duas calibrações)","ant":{"cert":"DLT-P-2025/0903","serie":"X50-7003","data_calibracao":"2025-11-06","ajuste":"nao","nivel_confianca":95.0,"tipo":"ref","faixa_min":0,"faixa_max":10.0,"unidade":"MPa","pontos":[[2,1.999,1.999,0.0015,2.0],[4,3.999,3.999,0.0015,2.0],[6,5.999,5.999,0.0015,2.0],[8,7.999,7.999,0.0015,2.0],[10,10.004,10.004,0.0015,2.0]]},"atu":{"cert":"DLT-P-2026/0203","serie":"X50-7003","data_calibracao":"2026-11-05","ajuste":"nao","nivel_confianca":95.0,"tipo":"ref","faixa_min":0,"faixa_max":10.0,"unidade":"MPa","pontos":[[2,1.999,1.999,0.0015,2.0],[4,3.999,3.999,0.0015,2.0],[6,5.999,5.999,0.0015,2.0],[8,7.999,7.999,0.0015,2.0],[10,9.996,9.996,0.0015,2.0]]}},{"nome":"P4","caso":"Ajuste com como encontrado e como deixado separados; encontrado fora do limite em 8 MPa","ant":{"cert":"DLT-P-2025/0904","serie":"X50-7004","data_calibracao":"2025-11-06","ajuste":"nao","nivel_confianca":95.0,"tipo":"ref","faixa_min":0,"faixa_max":10.0,"unidade":"MPa","pontos":[[2,1.999,1.999,0.0015,2.0],[4,3.999,3.999,0.0015,2.0],[6,5.999,5.999,0.0015,2.0],[8,7.999,7.999,0.0015,2.0],[10,9.999,9.999,0.0015,2.0]]},"atu":{"cert":"DLT-P-2026/0204","serie":"X50-7004","data_calibracao":"2026-11-05","ajuste":"sim","nivel_confianca":95.0,"tipo":"ref","faixa_min":0,"faixa_max":10.0,"unidade":"MPa","pontos":[[2,1.9995,1.9995,0.0015,2.0],[4,3.9995,3.9995,0.0015,2.0],[6,5.9995,5.9995,0.0015,2.0],[8,7.9995,7.9995,0.0015,2.0],[10,9.9995,9.9995,0.0015,2.0]],"pontos_encontrado":[[2,1.9988,1.9988,0.0015,2.0],[4,3.9988,3.9988,0.0015,2.0],[6,5.9988,5.9988,0.0015,2.0],[8,7.993,7.9935,0.0015,2.0],[10,9.9988,9.9988,0.0015,2.0]]}},{"nome":"P5","caso":"Ajuste declarado sem separar como encontrado e como deixado","ant":{"cert":"DLT-P-2025/0905","serie":"X50-7005","data_calibracao":"2025-11-06","ajuste":"nao","nivel_confianca":95.0,"tipo":"ref","faixa_min":0,"faixa_max":10.0,"unidade":"MPa","pontos":[[2,1.999,1.999,0.0015,2.0],[4,3.999,3.999,0.0015,2.0],[6,5.999,5.999,0.0015,2.0],[8,7.999,7.999,0.0015,2.0],[10,9.999,9.999,0.0015,2.0]]},"atu":{"cert":"DLT-P-2026/0205","serie":"X50-7005","data_calibracao":"2026-11-05","ajuste":"sim","nivel_confianca":95.0,"tipo":"ref","faixa_min":0,"faixa_max":10.0,"unidade":"MPa","pontos":[[2,1.999,1.999,0.0015,2.0],[4,3.999,3.999,0.0015,2.0],[6,5.999,5.999,0.0015,2.0],[8,7.999,7.999,0.0015,2.0],[10,9.999,9.999,0.0015,2.0]]}},{"nome":"P6a","caso":"k divergente em 2 MPa (2,10 × 2,00), k ausente no anterior em 4 MPa; 2 = 2,00 nos demais","ant":{"cert":"DLT-P-2025/0906","serie":"X50-7006","data_calibracao":"2025-11-06","ajuste":"nao","nivel_confianca":95.0,"tipo":"ref","faixa_min":0,"faixa_max":10.0,"unidade":"MPa","pontos":[[2,1.999,1.999,0.0015,2.0],[4,3.999,3.999,0.0015,null],[6,5.999,5.999,0.0015,2.0],[8,7.999,7.999,0.0015,2.0],[10,9.999,9.999,0.0015,2.0]]},"atu":{"cert":"DLT-P-2026/0206","serie":"X50-7006","data_calibracao":"2026-11-05","ajuste":"nao","nivel_confianca":95.0,"tipo":"ref","faixa_min":0,"faixa_max":10.0,"unidade":"MPa","pontos":[[2,1.9988,1.9988,0.0015,2.1],[4,3.9988,3.9988,0.0015,2.0],[6,5.9988,5.9988,0.0015,2.0],[8,7.9988,7.9988,0.0015,2.0],[10,9.9988,9.9988,0.0015,2.0]]}},{"nome":"P6b","caso":"Nível de confiança divergente (95 % × 95,45 %)","ant":{"cert":"DLT-P-2025/0907","serie":"X50-7007","data_calibracao":"2025-11-06","ajuste":"nao","nivel_confianca":95.0,"tipo":"ref","faixa_min":0,"faixa_max":10.0,"unidade":"MPa","pontos":[[2,1.999,1.999,0.0015,2.0],[4,3.999,3.999,0.0015,2.0],[6,5.999,5.999,0.0015,2.0],[8,7.999,7.999,0.0015,2.0],[10,9.999,9.999,0.0015,2.0]]},"atu":{"cert":"DLT-P-2026/0207","serie":"X50-7007","data_calibracao":"2026-11-05","ajuste":"nao","nivel_confianca":95.45,"tipo":"ref","faixa_min":0,"faixa_max":10.0,"unidade":"MPa","pontos":[[2,1.9988,1.9988,0.0015,2.0],[4,3.9988,3.9988,0.0015,2.0],[6,5.9988,5.9988,0.0015,2.0],[8,7.9988,7.9988,0.0015,2.0],[10,9.9988,9.9988,0.0015,2.0]]}},{"nome":"P7a","caso":"Pontos parcialmente comuns (só 10 MPa em comum)","ant":{"cert":"DLT-P-2025/0908","serie":"X50-7008","data_calibracao":"2025-11-06","ajuste":"nao","nivel_confianca":95.0,"tipo":"ref","faixa_min":0,"faixa_max":10.0,"unidade":"MPa","pontos":[[2,1.999,1.999,0.0015,2.0],[4,3.999,3.999,0.0015,2.0],[6,5.999,5.999,0.0015,2.0],[8,7.999,7.999,0.0015,2.0],[10,9.999,9.999,0.0015,2.0]]},"atu":{"cert":"DLT-P-2026/0208","serie":"X50-7008","data_calibracao":"2026-11-05","ajuste":"nao","nivel_confianca":95.0,"tipo":"ref","faixa_min":0,"faixa_max":10.0,"unidade":"MPa","pontos":[[2.5,2.4988,2.4988,0.0015,2.0],[5,4.9988,4.9988,0.0015,2.0],[7.5,7.4988,7.4988,0.0015,2.0],[10,9.9988,9.9988,0.0015,2.0]]}},{"nome":"P7b","caso":"Nenhum ponto comum (anterior em kPa, atual em MPa; sem conversão na v2)","ant":{"cert":"DLT-P-2025/0909","serie":"X50-7009","data_calibracao":"2025-11-06","ajuste":"nao","nivel_confianca":95.0,"tipo":"ref","faixa_min":0,"faixa_max":10000.0,"unidade":"kPa","pontos":[[2000,1999.0,1999.0,1.5,2.0],[4000,3999.0,3999.0,1.5,2.0],[6000,5999.0,5999.0,1.5,2.0],[8000,7999.0,7999.0,1.5,2.0],[10000,9999.0,9999.0,1.5,2.0]]},"atu":{"cert":"DLT-P-2026/0209","serie":"X50-7009","data_calibracao":"2026-11-05","ajuste":"nao","nivel_confianca":95.0,"tipo":"ref","faixa_min":0,"faixa_max":10.0,"unidade":"MPa","pontos":[[2,1.9988,1.9988,0.0015,2.0],[4,3.9988,3.9988,0.0015,2.0],[6,5.9988,5.9988,0.0015,2.0],[8,7.9988,7.9988,0.0015,2.0],[10,9.9988,9.9988,0.0015,2.0]]}},{"nome":"P8a","caso":"Número de série diferente","ant":{"cert":"DLT-P-2025/0910","serie":"X50-7010","data_calibracao":"2025-11-06","ajuste":"nao","nivel_confianca":95.0,"tipo":"ref","faixa_min":0,"faixa_max":10.0,"unidade":"MPa","pontos":[[2,1.999,1.999,0.0015,2.0],[4,3.999,3.999,0.0015,2.0],[6,5.999,5.999,0.0015,2.0],[8,7.999,7.999,0.0015,2.0],[10,9.999,9.999,0.0015,2.0]]},"atu":{"cert":"DLT-P-2026/0210","serie":"X50-7099","data_calibracao":"2026-11-05","ajuste":"nao","nivel_confianca":95.0,"tipo":"ref","faixa_min":0,"faixa_max":10.0,"unidade":"MPa","pontos":[[2,1.9988,1.9988,0.0015,2.0],[4,3.9988,3.9988,0.0015,2.0],[6,5.9988,5.9988,0.0015,2.0],[8,7.9988,7.9988,0.0015,2.0],[10,9.9988,9.9988,0.0015,2.0]]}},{"nome":"P8b","caso":"Data do anterior posterior à do atual (ordem invertida)","ant":{"cert":"DLT-P-2026/0911","serie":"X50-7011","data_calibracao":"2026-11-20","ajuste":"nao","nivel_confianca":95.0,"tipo":"ref","faixa_min":0,"faixa_max":10.0,"unidade":"MPa","pontos":[[2,1.999,1.999,0.0015,2.0],[4,3.999,3.999,0.0015,2.0],[6,5.999,5.999,0.0015,2.0],[8,7.999,7.999,0.0015,2.0],[10,9.999,9.999,0.0015,2.0]]},"atu":{"cert":"DLT-P-2026/0211","serie":"X50-7011","data_calibracao":"2026-11-05","ajuste":"nao","nivel_confianca":95.0,"tipo":"ref","faixa_min":0,"faixa_max":10.0,"unidade":"MPa","pontos":[[2,1.9988,1.9988,0.0015,2.0],[4,3.9988,3.9988,0.0015,2.0],[6,5.9988,5.9988,0.0015,2.0],[8,7.9988,7.9988,0.0015,2.0],[10,9.9988,9.9988,0.0015,2.0]]}},{"nome":"P9","caso":"|En| = 1 exato em 2 MPa (sem alerta) e 1,1 em 4 MPa (alerta)","ant":{"cert":"DLT-P-2025/0912","serie":"X50-7012","data_calibracao":"2025-11-06","ajuste":"nao","nivel_confianca":95.0,"tipo":"ref","faixa_min":0,"faixa_max":10.0,"unidade":"MPa","pontos":[[2,1.999,1.999,0.0006,2.0],[4,3.999,3.999,0.0006,2.0],[6,5.999,5.999,0.0006,2.0],[8,7.999,7.999,0.0006,2.0],[10,9.999,9.999,0.0006,2.0]]},"atu":{"cert":"DLT-P-2026/0212","serie":"X50-7012","data_calibracao":"2026-11-05","ajuste":"nao","nivel_confianca":95.0,"tipo":"ref","faixa_min":0,"faixa_max":10.0,"unidade":"MPa","pontos":[[2,1.998,1.998,0.0008,2.0],[4,3.9979,3.9979,0.0008,2.0],[6,5.999,5.999,0.0008,2.0],[8,7.999,7.999,0.0008,2.0],[10,9.999,9.999,0.0008,2.0]]}},{"nome":"P10","caso":"Ajuste não informado no certificado atual (calcula, com aviso)","ant":{"cert":"DLT-P-2025/0913","serie":"X50-7013","data_calibracao":"2025-11-06","ajuste":"nao","nivel_confianca":95.0,"tipo":"ref","faixa_min":0,"faixa_max":10.0,"unidade":"MPa","pontos":[[2,1.999,1.999,0.0015,2.0],[4,3.999,3.999,0.0015,2.0],[6,5.999,5.999,0.0015,2.0],[8,7.999,7.999,0.0015,2.0],[10,9.999,9.999,0.0015,2.0]]},"atu":{"cert":"DLT-P-2026/0213","serie":"X50-7013","data_calibracao":"2026-11-05","ajuste":"nao_informado","nivel_confianca":95.0,"tipo":"ref","faixa_min":0,"faixa_max":10.0,"unidade":"MPa","pontos":[[2,1.9988,1.9988,0.0015,2.0],[4,3.9988,3.9988,0.0015,2.0],[6,5.9988,5.9988,0.0015,2.0],[8,7.9988,7.9988,0.0015,2.0],[10,9.9988,9.9988,0.0015,2.0]]}}];
+const PARES = PARES_RAW.map(p=>({nome:p.nome, caso:p.caso,
+  ant:{...p.ant, pontos:mapPts(p.ant.pontos), pontos_encontrado:mapPts(p.ant.pontos_encontrado)},
+  atu:{...p.atu, cert:p.atu.cert, pontos:mapPts(p.atu.pontos), pontos_encontrado:mapPts(p.atu.pontos_encontrado), checklist:full([],{})}}));
 const fmt = (x,d=4) => x==null||isNaN(x) ? "–" : (+x.toFixed(d)).toLocaleString("pt-BR",{maximumFractionDigits:d});
 const r6 = x => Math.round(x*1e6)/1e6;
 
-function avaliar(d, tipo){
+function limites(d, tipo){
   const fe = d.faixa_max - (d.faixa_min||0);
   let limE, limU, regra;
   if(tipo==="ref"){limE=0.0005*fe; limU=0.0002*fe; regra="Referência: |E| ≤ 0,05 % FE; U ≤ 0,02 % FE";}
@@ -146,6 +162,10 @@ function avaliar(d, tipo){
     limE = cls!=null ? cls/100*fe : NaN; limU = div!=null ? div/2 : NaN;
     regra = `Analógico: erro fiducial ≤ classe (${cls??"?"} %); U ≤ ½ divisão (${div??"?"} ${d.unidade})`;
   }
+  return {fe, limE, limU, regra};
+}
+function avaliar(d, tipo){
+  const {fe, limE, limU, regra} = limites(d, tipo);
   const linhas = (d.pontos||[]).filter(p=>p.nominal!==0 || p.U!=null).map(p=>{
     const E = Math.max(Math.abs(p.nominal-p.cres), Math.abs(p.nominal-p.dec));
     const okE = r6(E) <= r6(limE), okU = p.U==null ? null : r6(p.U) <= r6(limU);
@@ -159,6 +179,71 @@ function avaliar(d, tipo){
   return {fe, limE, limU, regra, linhas, Emax, Umax, metOk, faltas, parecer, fiducial: Emax/fe*100};
 }
 
+// ===== v2 – critério de deriva (erro normalizado En entre calibrações consecutivas) =====
+// Decisão do Rico (30/11/2026) e recomendações R1–R8 (confirmadas em 06/12/2026).
+// Funções puras (sem DOM): testadas fora da página contra o gabarito dos pares fictícios.
+const TOL = 1e-9; // só para o erro numérico do computador (R8): |En| = 1 não alerta
+const normTxt = s => String(s??"").trim().toLowerCase().replace(/\s+/g," ");
+const mesmo = (a,b) => Math.abs(a-b) <= TOL;
+const separado = c => Array.isArray(c.pontos_encontrado) && c.pontos_encontrado.length>0;
+const ptsValidos = t => (t||[]).filter(p=>p.nominal!==0 || p.U!=null);
+
+// R2: com ajuste, "como encontrado" fora do limite gera aviso separado (impacto nas calibrações já feitas).
+function avisoEncontrado(d, limE){
+  if(!separado(d) || isNaN(limE)) return null;
+  const fora = ptsValidos(d.pontos_encontrado).filter(p=>Math.max(Math.abs(p.nominal-p.cres),Math.abs(p.nominal-p.dec)) > limE + TOL).map(p=>p.nominal);
+  return fora.length ? {pontos:fora, texto:`como encontrado fora do limite de erro em ${fora.map(x=>fmtN(x)).join(", ")} ${d.unidade||""}: avaliar impacto nas calibrações feitas com o padrão`} : null;
+}
+function fmtN(x){ return (+x).toLocaleString("pt-BR",{maximumFractionDigits:6}); }
+
+// A = certificado anterior, B = certificado atual.
+function derivaEn(A, B){
+  const r = {status:"", motivo:"", linhas:[], avisos:[], exclA:null, exclB:null};
+  const na = m => ({...r, status:"NÃO AVALIADO", motivo:m});
+  // R5: mesmo item e ordem cronológica
+  if(!A.serie || !B.serie) return na("número de série ausente em um dos certificados");
+  if(normTxt(A.serie)!==normTxt(B.serie)) return na("número de série diferente");
+  if(!A.data_calibracao || !B.data_calibracao) return na("data da calibração ausente em um dos certificados");
+  if(!(A.data_calibracao < B.data_calibracao)) return na("data do certificado anterior não é anterior à do atual");
+  // R3 e R4: ajuste
+  for(const [nome,c] of [["anterior",A],["atual",B]]){
+    if(c.ajuste==="sim" && !separado(c)) return na(`ajuste no certificado ${nome} sem separar como encontrado e como deixado`);
+    if(c.ajuste!=="sim" && c.ajuste!=="nao") r.avisos.push(`ajuste não informado no certificado ${nome}`);
+  }
+  // Item 4 da decisão: "como deixado" do anterior × "como encontrado" do atual
+  const tA = ptsValidos(A.pontos), tB = ptsValidos(separado(B) ? B.pontos_encontrado : B.pontos);
+  // Item 6 / R7: mesmo nível de confiança (k é conferido ponto a ponto abaixo)
+  if(A.nivel_confianca==null || B.nivel_confianca==null || !mesmo(+A.nivel_confianca, +B.nivel_confianca))
+    return na("nível de confiança divergente ou ausente");
+  // R6: ponto comum = mesma indicação e mesma unidade; sem interpolar nem converter
+  const uA = normTxt(A.unidade), uB = normTxt(B.unidade);
+  const acha = (t,n) => t.find(p=>mesmo(p.nominal,n));
+  const comuns = uA===uB ? tB.filter(b=>acha(tA,b.nominal)).map(b=>b.nominal).sort((x,y)=>x-y) : [];
+  r.exclA = tA.map(p=>p.nominal).filter(n=>!comuns.some(c=>mesmo(c,n)));
+  r.exclB = tB.map(p=>p.nominal).filter(n=>!comuns.some(c=>mesmo(c,n)));
+  for(const n of comuns){
+    const a = acha(tA,n), b = acha(tB,n);
+    const base = {nominal:n, Ec_a:n-a.cres, Ed_a:n-a.dec, Ec_b:n-b.cres, Ed_b:n-b.dec, U_a:a.U, U_b:b.U, k_a:a.k, k_b:b.k};
+    if(a.U==null || b.U==null){ r.linhas.push({...base, calc:false, motivo:"U ausente"}); continue; }
+    if(a.k==null || b.k==null){ r.linhas.push({...base, calc:false, motivo:"k ausente"}); continue; }
+    if(!mesmo(+a.k, +b.k)){ r.linhas.push({...base, calc:false, motivo:"k divergente"}); continue; }
+    const den = Math.sqrt(a.U*a.U + b.U*b.U);
+    // R1: com sinal, crescente com crescente e decrescente com decrescente
+    const Enc = (base.Ec_b - base.Ec_a)/den, End = (base.Ed_b - base.Ed_a)/den;
+    r.linhas.push({...base, calc:true, den, Enc, End, alerta: Math.max(Math.abs(Enc),Math.abs(End)) > 1 + TOL});
+  }
+  const calc = r.linhas.filter(l=>l.calc);
+  if(!comuns.length) return {...r, status:"NÃO AVALIADO", motivo: uA===uB ? "nenhum ponto comum (mesma indicação e mesma unidade)" : "nenhum ponto comum (unidades diferentes; sem conversão nesta versão)"};
+  if(!calc.length) return {...r, status:"NÃO AVALIADO", motivo:"nenhum ponto comum calculável"};
+  r.status = calc.some(l=>l.alerta) ? "ALERTA DE ESTABILIDADE" : "SEM ALERTA";
+  return r;
+}
+
+</script>
+<script>
+if(window.pdfjsLib){ pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"; }
+let atual = null, tempoMs = null, origem = "", anterior = null, origemAnt = "";
+const $ = id => document.getElementById(id);
 function render(){
   const out = $("out");
   if(!atual){ out.innerHTML = '<p class="note">Escolha um exemplo ou envie um certificado.</p>'; return; }
@@ -168,6 +253,9 @@ function render(){
     : a.parecer==="PENDENTE" ? "Critérios metrológicos atendidos, mas faltam itens obrigatórios: solicitar correção ao laboratório."
     : "Fora do critério de aceitação: identificar como \"fora de uso\"" + (a.faltas.length?"; há também pendências documentais.":".");
   const nPts = a.linhas.filter(l=>!l.okE || l.okU===false).length;
+  const dv = anterior ? derivaEn(anterior, atual) : null;
+  const aEnc = avisoEncontrado(atual, a.limE);
+  const dvCls = !dv ? "" : dv.status==="SEM ALERTA" ? "ok" : dv.status==="NÃO AVALIADO" ? "" : "warn";
   out.innerHTML = `
   <div class="verdict ${cls}"><strong>${a.parecer}</strong>
     <div><div>${motivo}</div><div class="meta">${atual.cert||"certificado"} · ${origem}${tempoMs!=null?` · análise em ${fmt(tempoMs/1000,1)} s`:""}</div></div></div>
@@ -176,7 +264,10 @@ function render(){
     <div class="tile"><div class="k">Maior U</div><div class="v">${fmt(a.Umax)} ${u}</div><div class="k">limite ${fmt(a.limU)} ${u}</div></div>
     <div class="tile"><div class="k">Pontos fora do critério</div><div class="v">${nPts} de ${a.linhas.length}</div><div class="k">basta 1 para reprovar</div></div>
     <div class="tile"><div class="k">Itens a)–o) ausentes</div><div class="v">${a.faltas.length} de 15</div><div class="k">${a.faltas.map(f=>f+")").join(" ")||"nenhum"}</div></div>
+    <div class="tile"><div class="k">Estabilidade (En)</div><div class="v" style="font-size:14px">${dv?dv.status:"não avaliada"}</div><div class="k">${dv?"separada do parecer":"sem certificado anterior"}</div></div>
   </div>
+  ${separado(atual)?`<p class="note" style="margin:0">Houve ajuste: o parecer usa os resultados <strong>como deixado</strong> (após o ajuste).</p>`:""}
+  ${aEnc?`<div class="status err"><strong>Aviso (como encontrado):</strong> ${esc(aEnc.texto)}. Não altera o parecer.</div>`:""}
   <div><h2>Critério aplicado</h2><p class="note" style="margin:6px 0 0">${a.regra}. Faixa: ${fmt(atual.faixa_min||0)} a ${fmt(atual.faixa_max)} ${u} (FE = ${fmt(a.fe)} ${u}). Erro E = indicação do instrumento − indicação do padrão, pior caso entre crescente e decrescente.${tipo==="analog"?` Erro fiducial = ${fmt(a.Emax)} ÷ ${fmt(a.fe)} × 100 = ${fmt(a.fiducial,3)} %.`:""}</p></div>
   <div class="tablewrap"><table>
     <thead><tr><th>Ponto (${u})</th><th>Padrão cresc.</th><th>Padrão decresc.</th><th>|E|</th><th>U</th><th>k</th><th>Erro</th><th>Incerteza</th><th>Banda de guarda |E|+U</th></tr></thead>
@@ -188,7 +279,28 @@ function render(){
   <tbody>${Object.keys(ITENS).map(k=>{const v=(atual.checklist||{})[k]||{presente:false,evidencia:"não avaliado"};
     return `<tr><td class="mono">${k})</td><td class="txt">${ITENS[k]}</td><td>${pill(v.presente)}</td><td class="txt">${esc(v.evidencia||"")}</td></tr>`}).join("")}</tbody></table></div>
   ${atual.observacoes&&atual.observacoes.length?`<div><h2>Observações da IA</h2><ul class="list note">${atual.observacoes.map(o=>`<li>${esc(o)}</li>`).join("")}</ul></div>`:""}
-  <p class="note">Itens condicionais, verificados só se houver declaração de conformidade: data de emissão e regra de decisão (17025:2017, 7.8.6).</p>`;
+  <p class="note">Itens condicionais, verificados só se houver declaração de conformidade: data de emissão e regra de decisão (17025:2017, 7.8.6).</p>
+  ${renderDeriva(dv)}`;
+}
+const dBR = d => /^\d{4}-\d{2}-\d{2}$/.test(d||"") ? d.split("-").reverse().join("/") : esc(d||"?");
+const f3 = x => x==null||isNaN(x) ? "–" : x.toLocaleString("pt-BR",{minimumFractionDigits:3,maximumFractionDigits:3});
+const lst = v => v&&v.length ? v.map(fmtN).join("; ") : "nenhum";
+function renderDeriva(dv){
+  if(!dv) return `<div><h2>Estabilidade entre calibrações (En)</h2></div><p class="note">Não avaliada: envie o certificado anterior do mesmo padrão na seção 3 ou abra um par de teste.</p>`;
+  const u = atual.unidade||"", cls = dv.status==="SEM ALERTA"?"ok":dv.status==="NÃO AVALIADO"?"":"warn";
+  const txt = dv.status==="ALERTA DE ESTABILIDADE" ? "|En| > 1 em pelo menos um ponto: o padrão mudou além do explicado pelas incertezas. Investigar a estabilidade; o parecer do certificado atual não muda."
+    : dv.status==="SEM ALERTA" ? "|En| ≤ 1 em todos os pontos calculados: as duas calibrações são compatíveis."
+    : "Comparação não feita: " + dv.motivo + ".";
+  return `<div><h2>Estabilidade entre calibrações (En) – separada do parecer</h2></div>
+  <div class="verdict ${cls}"><strong style="font-size:17px">${dv.status}</strong><div><div>${txt}</div>
+    <div class="meta">anterior ${esc(anterior.cert||"?")} (${dBR(anterior.data_calibracao)}) · atual ${esc(atual.cert||"?")} (${dBR(atual.data_calibracao)}) · série ${esc(atual.serie||"?")} · ${origemAnt}</div></div></div>
+  ${dv.avisos.length?`<div class="status"><strong>Avisos:</strong> ${dv.avisos.map(esc).join("; ")}.</div>`:""}
+  ${dv.linhas.length?`<p class="note" style="margin:0">En = (E atual − E anterior) ÷ √(U atual² + U anterior²), com sinal, crescente com crescente e decrescente com decrescente. ${separado(atual)?"Atual: como encontrado (antes do ajuste). ":""}${separado(anterior)?"Anterior: como deixado (após o ajuste). ":""}Alerta se |En| > 1.</p>
+  <div class="tablewrap"><table><thead><tr><th>Ponto (${u})</th><th>E ant. cresc.</th><th>E atual cresc.</th><th>En cresc.</th><th>E ant. decresc.</th><th>E atual decresc.</th><th>En decresc.</th><th>U ant.</th><th>U atual</th><th>√(U²+U²)</th><th>Situação</th></tr></thead>
+  <tbody>${dv.linhas.map(l=>`<tr><td class="mono">${fmt(l.nominal)}</td><td>${fmt(l.Ec_a)}</td><td>${fmt(l.Ec_b)}</td><td>${l.calc?f3(l.Enc):"–"}</td><td>${fmt(l.Ed_a)}</td><td>${fmt(l.Ed_b)}</td><td>${l.calc?f3(l.End):"–"}</td><td>${fmt(l.U_a)}</td><td>${fmt(l.U_b)}</td><td>${l.calc?fmt(l.den,6):"–"}</td>
+    <td>${!l.calc?`<span class="pill na">não calculado: ${l.motivo}</span>`:l.alerta?'<span class="pill warn">alerta</span>':'<span class="pill ok">compatível</span>'}</td></tr>`).join("")}</tbody></table></div>`:""}
+  ${dv.exclA?`<p class="note">Pontos sem par (não comparados): anterior ${lst(dv.exclA)}; atual ${lst(dv.exclB)}. Sem interpolação nem conversão de unidade.</p>`:""}
+  <p class="note">Limitações: o En mede a compatibilidade entre duas calibrações, não a taxa de deriva no tempo; incertezas grandes tornam o critério permissivo; a fórmula supõe calibrações independentes (com correlação positiva, por exemplo mesmo laboratório e mesmo padrão, o critério fica mais permissivo). É uma adaptação do En usado em ensaios de proficiência (ISO/IEC 17043 e ISO 13528, citadas de memória). Exige o mesmo k em cada ponto e o mesmo nível de confiança.</p>`;
 }
 function pill(v,mode){ if(v==null) return '<span class="pill na">n/a</span>';
   if(mode==="info") return v?'<span class="pill ok">passaria</span>':'<span class="pill warn">não passaria</span>';
@@ -196,7 +308,12 @@ function pill(v,mode){ if(v==null) return '<span class="pill na">n/a</span>';
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
 
 EX.forEach((e,i)=>{ const b=document.createElement("button"); b.type="button"; b.className="sec"; b.textContent=e.nome; b.id="ex"+i;
-  b.addEventListener("click",()=>{ atual=structuredClone(e); $("tipo").value=e.tipo; tempoMs=null; origem="exemplo pré-extraído"; render(); }); $("exemplos").appendChild(b); });
+  b.addEventListener("click",()=>{ atual=structuredClone(e); anterior=null; $("tipo").value=e.tipo; tempoMs=null; origem="exemplo pré-extraído"; render(); }); $("exemplos").appendChild(b); });
+const CURTO={P1:"estável",P2:"mudança",P3:"inversão de sinal",P4:"ajuste",P5:"ajuste sem separação",P6a:"k divergente",P6b:"nível divergente",P7a:"pontos parciais",P7b:"sem ponto comum",P8a:"série diferente",P8b:"datas invertidas",P9:"En = 1",P10:"ajuste não informado"};
+PARES.forEach(p=>{ const b=document.createElement("button"); b.type="button"; b.className="sec"; b.textContent=p.nome+" · "+CURTO[p.nome]; b.title=p.caso;
+  b.addEventListener("click",()=>{ atual=structuredClone(p.atu); anterior=structuredClone(p.ant); $("tipo").value=p.atu.tipo; tempoMs=null;
+    origem=`par de teste ${p.nome}: ${p.caso}`; origemAnt="exemplo pré-extraído"; render(); $("laudo").scrollIntoView({behavior:"smooth"}); }); $("pares").appendChild(b); });
+$("btn-limpa-ant").addEventListener("click",()=>{ anterior=null; $("txt-ant").value=""; $("pdf-ant").value=""; setStatusAnt(""); render(); });
 $("tipo").addEventListener("change", render);
 
 async function textoDoPdf(file){
@@ -212,12 +329,18 @@ $("pdf").addEventListener("change", async ev=>{ const f=ev.target.files[0]; if(!
   try{ $("txt").value = await textoDoPdf(f); setStatus(`Texto extraído de ${f.name}. Clique em "Analisar com IA".`); }
   catch(e){ setStatus("Não consegui ler o texto deste PDF. Se for digitalizado (imagem), cole o texto manualmente.", true); }});
 
+$("pdf-ant").addEventListener("change", async ev=>{ const f=ev.target.files[0]; if(!f) return;
+  try{ $("txt-ant").value = await textoDoPdf(f); setStatusAnt(`Texto extraído de ${f.name}. Clique em "Analisar anterior com IA".`); }
+  catch(e){ setStatusAnt("Não consegui ler o texto deste PDF. Se for digitalizado (imagem), cole o texto manualmente.", true); }});
+function setStatusAnt(m, err){ const s=$("ia-status-ant"); s.className = m ? "status"+(err?" err":"") : "note"; s.textContent=m; }
 function setStatus(m, err){ const s=$("ia-status"); s.className = "status"+(err?" err":""); s.textContent=m; }
 
 const PROMPT = txt => `Você é um assistente de metrologia que apoia a análise crítica de certificados de calibração de padrões de pressão (ABNT NBR ISO/IEC 17025:2017).
 Leia o TEXTO do certificado abaixo e devolva SOMENTE um objeto JSON, sem comentários, neste formato:
 {"cert": string, "tipo": "ref"|"trab"|"analog"|"indefinido", "faixa_min": number, "faixa_max": number, "unidade": string, "divisao": number|null, "classe": number|null,
+ "serie": string|null, "data_calibracao": "AAAA-MM-DD"|null, "nivel_confianca": number|null, "ajuste": "sim"|"nao"|"nao_informado",
  "pontos": [{"nominal": number, "cres": number, "dec": number, "U": number|null, "k": number|null}],
+ "pontos_encontrado": [mesmo formato de "pontos"]|null,
  "checklist": {"a":{"presente":bool,"evidencia":string}, ... até "o"},
  "observacoes": [string]}
 Regras:
@@ -225,6 +348,8 @@ Regras:
 - Itens: a) título; b) nome e endereço do laboratório e local da calibração; c) número do certificado presente em cada página e indicação de fim; a numeração de página (x de y) é avaliada só no item o); d) nome e endereço do cliente; e) procedimento/norma com revisão; f) identificação dos padrões usados; g) descrição e identificação do item (fabricante, modelo, série/tag); h) características metrológicas do item: presente se o certificado informar a faixa E a resolução (ou o valor de uma divisão); a classe de exatidão só é exigida para manômetro analógico, então sua ausência em instrumento digital NÃO torna o item ausente; i) data da calibração; j) resultados em unidade do SI; k) condições ambientais; l) incerteza expandida COM fator k E nível de confiança (falta qualquer um dos três = false); m) evidência de rastreabilidade (frase genérica sem identificar padrão/certificado = false); n) responsável técnico ou signatário autorizado; o) número da página e total de páginas impressos no documento (os marcadores "fim da página" do extrator NÃO contam).
 - "tipo": "ref" se o texto diz padrão de referência, "trab" se padrão de trabalho, "analog" se manômetro analógico; senão "indefinido".
 - Números: use ponto como separador decimal. "nominal" é a indicação do instrumento; "cres" e "dec" são as indicações do padrão. Ignore o ponto zero se não tiver U.
+- Identificação para comparar calibrações: "serie" é o número de série do item, copiado como está; "data_calibracao" é a data da calibração (não a de emissão) no formato AAAA-MM-DD; "nivel_confianca" é o número do nível de confiança ou probabilidade de abrangência em % (ex.: "aproximadamente 95 %" → 95; "95,45 %" → 95.45), ou null se não houver.
+- "ajuste": "sim" se o texto diz que o instrumento foi ajustado; "nao" se diz que não houve ajuste; "nao_informado" se não menciona ajuste. Se houver tabelas separadas antes e depois do ajuste, "pontos" recebe a tabela COMO DEIXADO (após o ajuste) e "pontos_encontrado" a tabela COMO ENCONTRADO (antes do ajuste). Com uma única tabela, ela vai em "pontos" e "pontos_encontrado" é null. Não junte nem misture tabelas.
 - Em "observacoes", até 3 pontos de atenção que um signatário autorizado notaria (ex.: validade do padrão, unidade fora do SI). Não calcule aprovação: os cálculos são feitos pela página.
 
 TEXTO:
@@ -255,6 +380,24 @@ $("btn-ia").addEventListener("click", async ()=>{
               e && e.code==="not_granted" ? "Acesso à IA não autorizado. Use os exemplos." :
               "A IA não devolveu dados utilizáveis ("+(e&&e.message||"erro")+"). Tente de novo ou cole o texto revisado.", true);
   }finally{ b.disabled = !sample; }
+});
+
+$("btn-ia-ant").addEventListener("click", async ()=>{
+  const txt = $("txt-ant").value.trim();
+  if(!txt){ setStatusAnt("Envie o PDF ou cole o texto do certificado anterior primeiro.", true); return; }
+  if(!sample){ setStatusAnt("A análise com IA não está disponível neste acesso. Use os pares de teste.", true); return; }
+  const b=$("btn-ia-ant"); b.disabled=true; setStatusAnt("Analisando o certificado anterior com IA...");
+  const t0 = performance.now();
+  try{
+    const d = await sample.json(PROMPT(txt), {modelTier:"default"});
+    if(!d || !Array.isArray(d.pontos)) throw {message:"resposta incompleta"};
+    anterior = d; origemAnt = `anterior extraído pela IA em ${fmt((performance.now()-t0)/1000,1)} s`;
+    setStatusAnt("Concluído. Confira a comparação no fim do parecer.");
+    if(atual) render();
+  }catch(e){
+    setStatusAnt(e && e.code==="rate_limited" ? "Limite de uso atingido. Tente de novo em alguns minutos." :
+              "A IA não devolveu dados utilizáveis ("+(e&&e.message||"erro")+"). Tente de novo.", true);
+  }finally{ b.disabled = false; }
 });
 
 atual = structuredClone(EX[3]); $("tipo").value = EX[3].tipo; origem = "exemplo pré-extraído"; render();

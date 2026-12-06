@@ -3,7 +3,7 @@
 Ferramenta que faz a **análise crítica do certificado de um padrão de pressão** assim que ele volta da calibração externa, antes de o padrão voltar ao uso.
 **A IA lê o certificado; a página faz as contas.** A decisão final é do signatário autorizado.
 
-> **Status:** protótipo validado com 4 certificados fictícios em 13/11/2026 e revalidado em 20/11/2026. Ainda não é usado em produção.
+> **Status:** protótipo validado com 4 certificados fictícios em 13/11/2026 e revalidado em 20/11/2026. **v2 (06/12/2026):** estabilidade entre calibrações consecutivas pelo erro normalizado Eₙ, validada com 13 pares fictícios e com a rodada 4 dos 4 certificados. Ainda não é usado em produção.
 > Todos os certificados deste repositório são fictícios (marcados "FICTÍCIO – USO DIDÁTICO").
 
 ![Parecer APROVADO do CERT-001, com o cálculo ponto a ponto](docs/img/cert-001-rodada2-aprovado.png)
@@ -33,6 +33,8 @@ Uma página web que recebe o certificado em PDF e devolve um parecer em três n�
 | **REPROVADO** | Pelo menos um ponto fora do critério | Identificar o padrão como "fora de uso" |
 
 Junto com o parecer, a página mostra o **cálculo ponto a ponto, com unidades**, o checklist documental a)–o) com a evidência de cada item e as observações da IA.
+
+**v2 – estabilidade do padrão:** com o certificado da calibração anterior, a página calcula o erro normalizado Eₙ entre as duas calibrações. |Eₙ| > 1 gera um **alerta de estabilidade**, em campo separado: o parecer APROVADO, PENDENTE ou REPROVADO não muda.
 
 ## Como funciona
 
@@ -95,6 +97,21 @@ Itens condicionais, verificados só quando o certificado declara conformidade: d
 
 Um ponto fora → **REPROVADO**.
 
+### Estabilidade entre calibrações (v2)
+
+Eₙ = (E_atual − E_anterior) / √(U_atual² + U_anterior²), ponto a ponto.
+
+| Regra | Como a página aplica |
+|---|---|
+| Sinal e sentido | E **com sinal**; um Eₙ para crescente × crescente e outro para decrescente × decrescente. Com \|E\| sem sinal, uma inversão de −0,004 para +0,004 MPa daria Eₙ = 0 em vez de 3,77 |
+| Alerta | \|Eₙ\| > 1 em qualquer ponto ou sentido. \|Eₙ\| = 1 não alerta (tolerância só para o erro numérico do computador) |
+| Ajuste | "Como deixado" do anterior × "como encontrado" do atual. O parecer usa o "como deixado"; "como encontrado" fora do limite gera aviso separado. Ajuste sem tabelas separadas: não calcula. Ajuste não informado: calcula, com aviso |
+| Mesmo item | Mesmo número de série e data anterior antes da atual; senão, não calcula |
+| Pontos comuns | Mesma indicação e mesma unidade, sem interpolar nem converter; os excluídos são listados. Sem ponto comum: "não avaliado", nunca "sem alerta" |
+| k e nível de confiança | Mesmo k em cada ponto e mesmo nível de confiança; se divergir ou faltar, não calcula |
+
+**Limitações do Eₙ:** mede a compatibilidade entre duas calibrações, não a taxa de deriva no tempo; incertezas grandes tornam o critério permissivo; supõe calibrações independentes (com correlação positiva, como mesmo laboratório e mesmo padrão, fica mais permissivo). É uma adaptação do Eₙ de ensaios de proficiência (ISO/IEC 17043 e ISO 13528, citadas de memória).
+
 ## Como testar
 
 **Ferramenta:** https://claude.ai/artifact/EHDjdLnvDGzpPvsVujJkfF
@@ -110,6 +127,14 @@ Um ponto fora → **REPROVADO**.
 | CERT-004 | Digital de referência, 0–2000 kPa | \|E\| = 1,1 kPa > 1,0 kPa; faltam f), m), o) | REPROVADO |
 
 O gabarito completo está em `testes/gabarito.csv`.
+
+**Estabilidade (v2):** na seção "3. Histórico do padrão", os botões P1 a P10 abrem 13 pares fictícios já extraídos (sem IA). Com IA, envie `certificados/pares/Pn_anterior.pdf` na seção 3 e `Pn_atual.pdf` na seção 1. Gabarito em `testes/gabarito_deriva.csv`.
+
+| Resultado esperado | Pares |
+|---|---|
+| Alerta de estabilidade | P2 (mudança em 6 MPa), P3 (inversão de sinal), P4 (ajuste; "como encontrado" fora em 8 MPa), P9 (\|Eₙ\| = 1,000 sem alerta e 1,100 com alerta) |
+| Sem alerta | P1 (estável), P6a (k divergente ou ausente em 2 pontos, não calculados), P7a (só 1 ponto comum), P10 (ajuste não informado, com aviso) |
+| Não avaliado | P5 (ajuste sem separar tabelas), P6b (nível 95 % × 95,45 %), P7b (kPa × MPa), P8a (série diferente), P8b (datas invertidas) |
 
 ## Resultados
 
@@ -140,11 +165,13 @@ Na rodada 3, os 4 pareceres e os 4 checklists a)–o) bateram com o gabarito, se
 
 ![CERT-004: REPROVADO por erro fora do critério e três itens documentais ausentes](docs/img/cert-004-reprovado.png)
 
+**Rodada 4 – v2 (06/12/2026):** a instrução da IA ganhou campos novos (série, data, nível de confiança, ajuste e tabela "como encontrado"), então o teste foi repetido. Os 4 pareceres e os 4 checklists a)–o) bateram com o gabarito. Nos pares com IA (P3, P4, P5, P6b, P8b e P10), os 6 resultados bateram com o gabarito de estabilidade. O cálculo da página, sem IA, foi conferido por script contra os dois gabaritos: 129 de 129 verificações (`testes/test_deriva.js`); o mesmo script acusa 7 falhas se o Eₙ for calculado com \|E\| sem sinal ou sem a tolerância.
+
 | Métrica | Valor | Origem |
 |---|---|---|
 | Erros plantados detectados | 7 de 7 | Medido (teste com gabarito, 13 e 20/11/2026) |
 | Pareceres corretos | 4 de 4 (após a correção do item h); na rodada 3, também os 4 checklists iguais ao gabarito, após a correção do item c) | Medido (teste com gabarito, 13 e 20/11/2026) |
-| Tempo da IA | ~7 s por certificado (6,0 a 7,3 s medidos) | Medido (13 a 20/11/2026) |
+| Tempo da IA | ~7 s por certificado (6,0 a 7,3 s medidos); na v2, 5,7 a 7,9 s | Medido (13/11 a 06/12/2026) |
 | Conferência humana do parecer | ~1 min por certificado | Medido (13/11/2026) |
 | Análise manual de referência | ~60 min por certificado | **Estimativa de especialista** (não medido) |
 
@@ -154,6 +181,7 @@ Na rodada 3, os 4 pareceres e os 4 checklists a)–o) bateram com o gabarito, se
 - **Ajuste no dado de teste:** o CERT-002 imprimia U com 2 casas (0,03 em vez de 0,025). Corrigido para 3 casas.
 - **Ganho não previsto:** no CERT-003, a IA apontou sozinha a histerese de até 4 kPa e a falta da data de calibração do padrão.
 - **Falso positivo no item c) (rodada 2 do CERT-004):** a IA leu "identificação em cada página" como numeração de página, que é o item o), e contou a mesma falta duas vezes. A instrução foi corrigida: o item c) cobra o número do certificado em cada página e a indicação de fim; a numeração de página (x de y) é avaliada só no item o). Depois da correção, o teste foi repetido com os 4 certificados (rodada 3).
+- **Erro de operação pego pela regra (rodada 4):** num par, o certificado atual de outro par foi carregado por engano. A página não comparou, por "número de série diferente", em vez de dar um resultado falso.
 - **Lição:** a instrução para a IA precisa ser tão específica quanto um procedimento técnico. Os dois falsos positivos vieram de termos ambíguos, e cada correção exigiu repetir o teste completo.
 
 ## Como foi construído com IA
@@ -169,7 +197,7 @@ Primeira versão construída em 1 dia com o Claude, sem escrever código à mão
 ## Limitações
 
 - **Amostra pequena e fictícia:** 4 casos de teste provam o método, não o uso em produção.
-- **Tempos:** os ~60 min são estimativa de especialista; o ~1 min e os 6,0 a 7,3 s foram medidos.
+- **Tempos:** os ~60 min são estimativa de especialista; o ~1 min e os tempos da IA foram medidos.
 - **PDF com texto:** certificado digitalizado (imagem) ainda não é lido.
 - **Acesso:** a análise com IA pelo link exige conta no Claude; os exemplos funcionam sem IA.
 - **Decisão humana:** a ferramenta prepara o parecer; quem decide e assina é o signatário autorizado.
@@ -180,11 +208,8 @@ Primeira versão construída em 1 dia com o Claude, sem escrever código à mão
 
 ## Próximas versões
 
-- **Histórico do padrão (v2):** comparar a calibração atual com a anterior pelo erro normalizado, ponto a ponto, com critério |Eₙ| ≤ 1:
-
-  Eₙ = (x_atual − x_anterior) / √(U_atual² + U_anterior²)
-
-- **Deriva e curva de regressão**, hoje feitas em planilha separada (critério de aceitação da deriva ainda em aberto).
+- ~~Histórico do padrão (v2)~~: **feito em 06/12/2026** (alerta de estabilidade pelo Eₙ).
+- **Taxa de deriva e curva de regressão** com várias calibrações, hoje feitas em planilha separada (o Eₙ compara só duas calibrações consecutivas).
 - **Leitura de PDF digitalizado** (OCR ou IA com visão).
 - **Outras grandezas:** temperatura e massa.
 - **Automação:** certificado chega por e-mail, é analisado e o resultado vai para a planilha de controle.
@@ -196,13 +221,18 @@ analisador-certificados-calibracao/
 ├── README.md
 ├── analisador_pagina.html          # página: interface, cálculo e regra de decisão
 ├── gerar_certificados_ficticios.py # gera os 4 PDFs de teste com erros plantados
+├── gerar_pares_deriva.py           # v2: gera os 13 pares, os dados extraídos e o gabarito de estabilidade
 ├── certificados/                   # certificados fictícios de teste
 │   ├── CERT-001_ref_0-10MPa.pdf
 │   ├── CERT-002_trab_0-20MPa.pdf
 │   ├── CERT-003_analog_0-1600kPa.pdf
-│   └── CERT-004_ref_0-2000kPa.pdf
+│   ├── CERT-004_ref_0-2000kPa.pdf
+│   └── pares/                      # v2: 26 PDFs (Pn_anterior e Pn_atual)
 ├── testes/
-│   └── gabarito.csv                # parecer e erros esperados por certificado
+│   ├── gabarito.csv                # parecer e erros esperados por certificado
+│   ├── gabarito_deriva.csv         # v2: resultado esperado de estabilidade por par
+│   ├── pares_deriva.json           # v2: dados dos pares, já extraídos
+│   └── test_deriva.js              # v2: confere o cálculo da página contra os gabaritos (node)
 └── docs/
     └── img/                        # prints usados neste README
 ```
