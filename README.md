@@ -167,6 +167,14 @@ Na rodada 3, os 4 pareceres e os 4 checklists a)–o) bateram com o gabarito, se
 
 **Rodada 4 – v2 (06/12/2026):** a instrução da IA ganhou campos novos (série, data, nível de confiança, ajuste e tabela "como encontrado"), então o teste foi repetido. Os 4 pareceres e os 4 checklists a)–o) bateram com o gabarito. Nos pares com IA (P3, P4, P5, P6b, P8b e P10), os 6 resultados bateram com o gabarito de estabilidade. O cálculo da página, sem IA, foi conferido por script contra os dois gabaritos: 129 de 129 verificações (`testes/test_deriva.js`); o mesmo script acusa 7 falhas se o Eₙ for calculado com \|E\| sem sinal ou sem a tolerância.
 
+**P4 com IA na ferramenta pública (16/12/2026):** par com ajuste. O parecer usa o "como deixado" e sai APROVADO; o "como encontrado" fora do limite em 8 MPa gera um aviso separado, que não altera o parecer. O print mostra 9 s de IA, acima da faixa medida na rodada 4 (5,7 a 7,9 s); os números registrados não mudam.
+
+![P4 na v2: parecer APROVADO pelo "como deixado", com aviso de "como encontrado" fora do limite em 8 MPa](docs/img/p4-v2-aprovado-aviso-como-encontrado.png)
+
+**P4, estabilidade:** "como deixado" anterior contra "como encontrado" atual. Em 8 MPa, Eₙ = (0,007 − 0,001) MPa ÷ √(0,0015² + 0,0015²) MPa = 0,006 MPa ÷ 0,002121 MPa = 2,828 no crescente e (0,0065 − 0,001) MPa ÷ 0,002121 MPa = 2,593 no decrescente, acima de 1: alerta de estabilidade. Nos demais pontos, Eₙ = 0,094 (compatível). Nenhum ponto excluído; o alerta fica separado do parecer, que continua APROVADO.
+
+![P4 na v2: tabela do Eₙ com alerta de estabilidade em 8 MPa (2,828 e 2,593)](docs/img/p4-v2-alerta-estabilidade-en.png)
+
 | Métrica | Valor | Origem |
 |---|---|---|
 | Erros plantados detectados | 7 de 7 | Medido (teste com gabarito, 13 e 20/11/2026) |
